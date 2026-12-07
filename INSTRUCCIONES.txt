@@ -1,0 +1,9 @@
+﻿ACTUALIZACIÓN PARCIAL DE U-QUIZ
+
+No reemplaces ni borres tu carpeta actual.
+
+1. Descomprime este ZIP.
+2. Copia index.html, juego.html y sw.js a la carpeta actual de U-QUIZ y acepta reemplazar solo esos tres archivos.
+3. Copia el contenido de escudos-clubes a la carpeta escudos-clubes que ya tienes y elige combinar carpetas.
+
+El menú incluye REPASAR ERRORES. La pantalla del partido queda en azul con rojo de acento, menos texto y un icono de estadio junto a los datos del torneo y la fecha.

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071B40">
+<title>Universidad de Chile | Desafio</title>
+<style>
+    .equipos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.equipo {
+  min-width: 0;
+  padding: 18px 8px;
+}
+
+.club-info {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px 8px;
+  }
+
+  .equipos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .equipo {
+    padding: 14px 5px;
+  }
+
+  .equipo small {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .club-info {
+    gap: 5px;
+  }
+
+  .club-info img {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .club-info h2 {
+    font-size: 12px;
+  }
+}
+    .club-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.club-info img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+@media (max-width: 500px) {
+  .club-info img {
+    width: 48px;
+    height: 48px;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { position: relative; background: #0c1e44; color: rgb(197, 0, 0); font-family: Arial, sans-serif; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url("hinchada-celu.png") center 36% / min(99vw,1800px) auto no-repeat; opacity: .3; }
+main { position: relative; z-index: 1; max-width: 850px; margin: auto; padding: 30px 20px; }
+.volver { color: #cc0000; text-decoration: none; font-weight: bold; }
+.cabecera { text-align: center; margin: 24px 0 28px; }
+.etiqueta { color: #f7f7f7; font-size: 15px; font-weight: bold; letter-spacing: 3px; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 5.5vw, 48px); font-weight: 600; letter-spacing: .3px; margin-top: 8px; }
+h1 span { color: #da0000; }
+.lema { color: #0055dd; font-size: 11px; font-weight: bold; letter-spacing: 4px; margin-top: 8px; }
+.informacion { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.etiqueta-dato { background: #dbdbdb; border: 1px solid #d8d8da; padding: 9px 13px; border-radius: 6px; font-size: 12px; color: #ffffff; }
+.partido { background: rgba(16, 38, 74, .30); border: 1px solid #29466E; border-top: 4px solid #02006b; border-radius: 12px; padding: 30px 20px; margin-top: 20px; backdrop-filter: blur(2px); }
+.datos-partido { text-align: left; color: #ffffff; background: rgb(219, 0, 0); border-left: 4px solid #ffffff; border-radius: 6px; padding: 12px 14px; margin-bottom: 20px; font-size: 14px; font-weight: bold; letter-spacing: .8px; line-height: 1.5; }
+.equipos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; }
+.equipo { background: rgba(2, 27, 71, 0.35); border: 1px solid #0046a8; border-radius: 9px; padding: 25px 10px; text-align: center; }
+.equipo small { display: block; color: #ffffff; margin-bottom: 13px; font-size: 15px; letter-spacing: 2px; }
+.equipo h2 { font-size: 19px; overflow-wrap: anywhere; }
+.equipo h2 {
+  color: #e4e4e4;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.resultado { margin-top: 25px; text-align: center; }
+.info-fecha-partido {
+  display: grid;
+  gap: 4px;
+}
+
+.info-fecha-partido strong {
+  color: #f7f9ff;
+  font-size: 13px;
+}
+
+.info-fecha-partido span {
+  color: #bcd2f2;
+  font-size: 11px;
+}
+
+.info-fecha-partido small {
+  color: #9fc4ff;
+  font-size: 10px;
+}
+.marcador-entradas { display: flex; justify-content: center; gap: 14px; }
+.marcador-campo { display: flex; flex-direction: column; gap: 7px; color: #B7C5DC; font-size: 13px; }
+.seccion-goleadores { margin-top: 24px; text-align: center; }
+.seccion-goleadores > p { color: #B7C5DC; margin-bottom: 10px; }
+.lista-adivinanza { display: grid; gap: 8px; max-width: 430px; margin: 0 auto 10px; }
+.fila-goleador { display: flex; gap: 8px; }
+.entrada-goleador { flex: 1; min-width: 0; background: #071B40; color: rgb(216, 0, 0); border: 1px solid #07006d; border-radius: 6px; padding: 12px; font-size: 16px; }
+.quitar-goleador, .boton-secundario { background: #071B40; color: white; border: 1px solid #45618A; border-radius: 6px; padding: 10px 14px; cursor: pointer; }
+.quitar-goleador { color: #ffffff; font-size: 18px; }
+.boton-secundario:hover, .quitar-goleador:hover { border-color: #aa001f; }
+#mensajeGoleadores { color: #fafafa; margin: 10px 0 0; }
+.resultado input { width: 90px; background: #0302584d; color: rgb(255, 255, 255); border: 2px solid #45618A; border-radius: 8px; padding: 13px; text-align: center; font-size: 25px; font-weight: bold; outline: none; }
+.resultado input:focus { border-color: #ffffff; }
+.boton { width: 100%; padding: 16px; margin-top: 18px; background: #ff0000; color: white; border: none; border-radius: 7px; font-weight: bold; font-size: 14px; cursor: pointer; }
+.boton:hover { background: #cfcfcf; }
+.boton:disabled { opacity: .4; cursor: not-allowed; }
+#mensaje, #goleadores { text-align: center; margin-top: 20px; line-height: 1.7; }
+#mensaje { font-weight: bold; }
+#goleadores { color: #C8D8ED; background: #071B40; border-radius: 8px; padding: 15px; }
+.oculto { display: none; }
+.aviso { background: #10264A; border: 1px solid #45618A; border-radius: 9px; padding: 22px; margin-top: 25px; text-align: center; color: #C8D8ED; line-height: 1.7; }
+@media(max-width: 500px) { h1 { font-size: 30px; } .equipo h2 { font-size: 16px; } .partido { padding: 22px 14px; } .datos-partido { font-size: 12px; } body::before { background-size: 92vw auto; opacity: .11; } }
+.equipos { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.equipo { min-width: 0; padding: 14px 8px; }
+.club-info { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
+.club-info img { width: 54px; height: 54px; object-fit: contain; }
+.club-info h2 { min-width: 0; font-size: clamp(12px, 2vw, 18px); }
+.resultado { margin: 0; }
+.marcador-entradas { align-items: end; gap: 7px; }
+.separador-marcador { color: white; font-size: 24px; padding-bottom: 12px; }
+.resultado input { width: 58px; padding: 10px 4px; }
+.resumen-final { text-align: center; }
+.resumen-final .boton { display: block; text-decoration: none; }
+.resumen-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0; }
+.resumen-stat { background: rgba(2, 27, 71, .65); border: 1px solid #45618A; border-radius: 8px; padding: 12px 5px; }
+.resumen-stat strong { display:block; color:#fff; font-size:24px; }
+.resumen-stat span { color:#C8D8ED; font-size:12px; }
+.resumen-lista { list-style:none; padding:0; margin:20px 0; text-align:left; display:grid; gap:8px; }
+.resumen-lista li { padding:10px; border-radius:7px; background:rgba(2,27,71,.55); color:#fff; }
+.resumen-lista li.acertado { border-left:4px solid #38c979; }
+.resumen-lista li.fallado { border-left:4px solid #ff6477; }
+.resumen-lista p { margin:5px 0 0; color:#C8D8ED; font-size:13px; }
+@media(max-width:600px) {
+ .partido { padding: 16px 9px; }
+ .equipos { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 4px; margin: 16px 0; }
+ .equipo { padding: 11px 3px; }
+ .equipo small { font-size: 10px; letter-spacing: 1px; margin-bottom: 8px; }
+ .club-info { gap: 5px; }
+ .club-info img { width: 38px; height: 38px; }
+ .club-info h2 { font-size: clamp(10px, 3vw, 13px); line-height: 1.2; }
+ .marcador-entradas { gap: 4px; }
+ .marcador-campo { font-size: 10px; gap: 5px; }
+ .resultado input { width: clamp(34px, 10vw, 48px); font-size: 20px; padding: 9px 2px; }
+ .separador-marcador { font-size: 18px; padding-bottom: 10px; }
+ .resumen-stats { gap: 5px; }
+ .resumen-stat { padding: 9px 3px; }
+ .resumen-stat strong { font-size: 20px; }
+ .resumen-stat span { font-size: 10px; }
+}
+/* Ajuste de color: predominan los azules, el rojo queda como acento */
+:root { --u-rojo: #d7193f; --u-azul: #164a91; --u-marino: #071b40; --u-texto: #d9e7ff; }
+body { color: var(--u-texto); background: var(--u-marino); }
+body::before { background: linear-gradient(rgba(7,27,64,.48), rgba(7,27,64,.68)), url("hinchada-celu.png") center 40% / cover no-repeat; opacity: .48; }
+main { max-width: 850px; padding: 24px 18px 34px; }
+.volver { color: #9fc4ff; text-decoration: none; font-weight: 700; }
+.cabecera { text-align: center; margin: 18px 0 20px; }
+h1 { color: #d9e7ff; font-family: Arial, sans-serif; font-size: clamp(27px, 5vw, 40px); font-weight: 800; letter-spacing: .01em; margin-top: 0; }
+h1 span { color: #e31845; }
+.partido { background: rgba(7,27,64,.88); border: 1px solid #164a91; border-top: 3px solid #d7193f; border-radius: 12px; padding: clamp(18px, 4vw, 28px); margin-top: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.34); backdrop-filter: blur(5px); }
+.datos-partido { display: flex; align-items: center; gap: 10px; color: #e4edff; background: rgba(18,73,145,.72); border-left: 3px solid #d7193f; border-radius: 7px; padding: 11px 13px; margin-bottom: 18px; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.icono-estadio { flex: 0 0 25px; width: 25px; height: 25px; color: #f7f9ff; opacity: .9; }
+.equipos { gap: 10px; margin: 18px 0; }
+.equipo { background: linear-gradient(150deg, rgba(18,73,145,.55), rgba(7,27,64,.9)); border: 1px solid #245a9d; border-radius: 9px; padding: 17px 8px; }
+.equipo small { color: #9fc4ff; margin-bottom: 9px; font-size: 11px; letter-spacing: 1.5px; }
+.club-info img { width: 52px; height: 52px; object-fit: contain; }
+.club-info h2 { color: #e4edff; font-size: clamp(11px, 2vw, 16px); }
+.marcador-campo { color: #a9c6f1; }
+.resultado input { background: #061329; color: #f7f9ff; border: 1px solid #4c75aa; border-radius: 8px; }
+.resultado input:focus { border-color: #d7193f; box-shadow: 0 0 0 2px rgba(215,25,63,.2); }
+.separador-marcador { color: #a9c6f1; }
+.seccion-goleadores { margin-top: 18px; }
+.seccion-goleadores > p { color: #a9c6f1; }
+.entrada-goleador { color: #f7f9ff; border-color: #315c91; }
+.boton-secundario, .quitar-goleador { background: #10366f; border-color: #315c91; }
+.boton-secundario:hover, .quitar-goleador:hover { border-color: #d7193f; }
+.boton { background: #d7193f; color: #fff; border-radius: 7px; }
+.boton:hover { background: #e72a4e; }
+#goleadores { color: #d9e7ff; background: #0b2b5d; border: 1px solid #245a9d; }
+.aviso { color: #d9e7ff; background: rgba(7,27,64,.92); border-color: #245a9d; }
+.resumen-stat { background: #0b2b5d; border-color: #245a9d; }
+.resumen-lista li { background: #0b2b5d; }
+@media(max-width:600px) {
+  main { padding: 16px 12px 26px; }
+  .cabecera { margin: 15px 0 16px; }
+  .partido { padding: 14px 9px; }
+  .datos-partido { font-size: 11px; padding: 9px 10px; }
+  .equipo { padding: 12px 3px; }
+  .club-info img { width: 40px; height: 40px; }
+}
+.datos-partido {
+  display: grid;
+  gap: 10px;
+  color: #dce9ff;
+  background: #123b72;
+  border-left: 4px solid #d7193f;
+  border-radius: 9px;
+  padding: 13px;
+}
+
+.estadio-partido {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid #ffffff26;
+  padding-top: 9px;
+}
+
+.estadio-partido[hidden] { display: none; }
+.estadio-partido svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #f7f9ff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.estadio-partido div { display: grid; gap: 2px; }
+.estadio-partido small { color: #a9c6f1; font-size: 9px; }
+.estadio-partido strong { color: #f7f9ff; font-size: 12px; }
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<script src="Datos/PARTIDOS.JS"></script>
+<main>
+<a class="volver" href="configuracion.html">? VOLVER A FILTROS</a>
+<header class="cabecera">
+<h1>Universidad de <span>Chile</span></h1>
+</header>
+<section id="sinPartidos" class="aviso"><h2>¡No hay partidos para estos filtros!</h2><p>Vuelve a la configuración y prueba con otras opciones.</p></section>
+<section id="zonaJuego" class="partido oculto">
+<div class="datos-partido">
+  <svg class="icono-estadio" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m3 8 9-4 9 4-9 4-9-4Z"/>
+    <path d="M4 10v6l8 4 8-4v-6M8 12v5m8-5v5"/>
+  </svg>
+
+  <div class="info-fecha-partido">
+    <strong id="torneoPartido"></strong>
+    <span id="fechaPartidoInfo"></span>
+    <small id="estadioPartido"></small>
+  </div>
+</div>
+<div class="equipos">
+  <div class="equipo equipo-local">
+    <small>LOCAL</small>
+    <div class="club-info"><img id="logoLocal" alt="Escudo del equipo local"><h2 id="local"></h2></div>
+  </div>
+  <div class="resultado">
+    <div class="marcador-entradas">
+      <label class="marcador-campo">LOCAL<input id="respuestaLocal" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="Goles del local"></label>
+      <span class="separador-marcador" aria-hidden="true">–</span>
+      <label class="marcador-campo">VISITANTE<input id="respuestaVisitante" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="Goles del visitante"></label>
+    </div>
+  </div>
+  <div class="equipo equipo-visita">
+    <small>VISITANTE</small>
+    <div class="club-info"><img id="logoVisitante" alt="Escudo del equipo visitante"><h2 id="visitante"></h2></div>
+  </div>
+</div><div class="seccion-goleadores">
+<p>Goleadores de la U (opcional)</p>
+<div id="listaAdivinanza" class="lista-adivinanza"></div>
+<button class="boton-secundario" id="agregarGoleador" type="button" onclick="agregarGoleador()">+ Agregar goleador</button>
+<p id="mensajeGoleadores" aria-live="polite"></p>
+</div><button class="boton" id="comprobar" onclick="comprobarRespuesta()">COMPROBAR RESULTADO</button>
+<p id="mensaje"></p><div id="goleadores" class="oculto"></div>
+
+</section>
+<section id="resumenFinal" class="aviso resumen-final oculto" aria-live="polite"></section>
+</main>
+<script>
+const partidos = window.PARTIDOS || [];
+let configuracion = {};
+let seleccionados = [];
+let indice = 0;
+let respondido = false;
+let repasandoErrores = false;
+const resultados = [];
+const canchas2021 = {
+  "2021-04-03": "Bicentenario El Teniente, Rancagua",
+  "2021-04-11": "Bicentenario La Portada, La Serena",
+  "2021-04-19": "Bicentenario El Teniente, Rancagua",
+  "2021-04-25": "Monumental",
+  "2021-05-04": "Bicentenario El Teniente, Rancagua",
+  "2021-05-09": "Bicentenario Calvo y Bascuñán, Antofagasta",
+  "2021-05-23": "Bicentenario El Teniente, Rancagua",
+  "2021-05-31": "Bicentenario El Teniente, Rancagua",
+  "2021-06-05": "Municipal de La Cisterna",
+  "2021-07-20": "Bicentenario El Teniente, Rancagua",
+  "2021-07-25": "Bicentenario La Granja, Curicó",
+  "2021-07-29": "Bicentenario El Teniente, Rancagua",
+  "2021-08-01": "Bicentenario El Teniente, Rancagua",
+  "2021-08-07": "Bicentenario El Teniente, Rancagua",
+  "2021-08-15": "Bicentenario El Teniente, Rancagua",
+  "2021-08-22": "Municipal Nicolás Chahuán, La Calera",
+  "2021-08-29": "CAP Acero, Talcahuano",
+  "2021-09-06": "Bicentenario El Teniente, Rancagua",
+  "2021-09-13": "Santa Laura",
+  "2021-09-26": "Bicentenario El Teniente, Rancagua",
+  "2021-09-29": "Bicentenario Elías Figueroa, Valparaíso",
+  "2021-10-03": "Bicentenario Calvo y Bascuñán, Antofagasta",
+  "2021-10-09": "Bicentenario Sausalito, Viña del Mar",
+  "2021-10-15": "Bicentenario El Teniente, Rancagua",
+  "2021-10-21": "Bicentenario El Teniente, Rancagua",
+  "2021-10-24": "Bicentenario Lucio Fariña, Quillota",
+  "2021-10-30": "Bicentenario El Teniente, Rancagua",
+  "2021-11-04": "Bicentenario Nelson Oyarzún, Chillán",
+  "2021-11-07": "San Carlos de Apoquindo",
+  "2021-11-15": "Bicentenario Elías Figueroa, Valparaíso",
+  "2021-11-27": "El Cobre, El Salvador",
+  "2021-12-05": "Bicentenario El Teniente, Rancagua"
+};
+function normalizarNombre(nombre) {
+    let clave = String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+    if (clave.startsWith("deportes ")) clave = clave.slice("deportes ".length);
+    if (clave === "u de chile" || clave === "udechile") return "universidad de chile";
+    if (clave === "union calera") return "union la calera";
+    if (clave === "rangers de talca") return "rangers";
+    return clave;
+}
+function clavePartido(partido) {
+    return [partido.temporada, partido.competencia, partido.fecha, partido.fechaPartido, partido.local, partido.visita, partido.golesLocal, partido.golesVisita].join("|");
+}
+function leerErroresGuardados() {
+    try { return new Set(JSON.parse(localStorage.getItem("erroresUQuiz") || "[]")); }
+    catch (error) { return new Set(); }
+}
+function guardarEstadoError(partido, correcto) {
+    const errores = leerErroresGuardados();
+    const clave = clavePartido(partido);
+    if (correcto) errores.delete(clave); else errores.add(clave);
+    localStorage.setItem("erroresUQuiz", JSON.stringify([...errores]));
+}
+try { configuracion = JSON.parse(localStorage.getItem("configuracionUQuiz") || "{}"); } catch (error) { configuracion = {}; }
+function iniciar() {
+    if (new URLSearchParams(window.location.search).get("modo") === "repaso") {
+        const claves = leerErroresGuardados();
+        seleccionados = partidos.filter(partido => claves.has(clavePartido(partido)));
+        if (!seleccionados.length) {
+            mostrarAviso("Todavía no tienes errores guardados. Juega una partida y luego vuelve aquí para repasarlos.");
+            return;
+        }
+        repasandoErrores = true;
+        document.getElementById("sinPartidos").classList.add("oculto");
+        document.getElementById("zonaJuego").classList.remove("oculto");
+        mostrarPartido();
+        return;
+    }
+   if (!Array.isArray(configuracion.temporadas) ||
+        !Array.isArray(configuracion.competencias) ||
+        !Array.isArray(configuracion.rivales)) {
+        mostrarAviso("Primero debes configurar tu partida.");
+        return;
+    }
+
+    const temporadas = new Set(configuracion.temporadas);
+    const competencias = new Set(configuracion.competencias);
+    const rivales = new Set(configuracion.rivales.map(normalizarNombre));
+
+    seleccionados = partidos.filter(partido => {
+        const rival = normalizarNombre(partido.local) === "universidad de chile"
+            ? partido.visita
+            : partido.local;
+
+        return temporadas.has(partido.temporada) &&
+            competencias.has(partido.competencia) &&
+            rivales.has(normalizarNombre(rival));
+    });
+
+    for (let i = seleccionados.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [seleccionados[i], seleccionados[j]] =
+            [seleccionados[j], seleccionados[i]];
+    }
+
+    if (configuracion.cantidad && configuracion.cantidad !== "todas") {
+        seleccionados = seleccionados.slice(0, Number(configuracion.cantidad));
+    }
+
+    if (!seleccionados.length) {
+        mostrarAviso("No hay partidos con esos filtros. Vuelve y prueba otras opciones.");
+        return;
+    }
+
+    document.getElementById("sinPartidos").classList.add("oculto");
+    document.getElementById("zonaJuego").classList.remove("oculto");
+    mostrarPartido();
+}
+
+const escudos = {
+    "antofagasta": "deportes-antofagasta.png",
+    "concepcion": "deportes-concepcion.png",
+    "copiapo": "deportes-copiapo.png",
+    "curico unido": "curico-unido.png",
+    "everton": "everton.png",
+    "huachipato": "huachipato.png",
+    "iquique": "deportes-iquique.png",
+    "la serena": "la-serena.png",
+    "limache": "deportes-limache.png",
+    "magallanes": "magallanes.png",
+    "nublense": "nublense.png",
+    "o higgins": "ohiggins.png",
+    "palestino": "palestino.png",
+    "san luis": "san-luis-de-quillota.png",
+    "santiago wanderers": "santiago-wanderers.png",
+    "temuco": "deportes-temuco.png",
+    "union espanola": "union-espanola.png",
+    "union la calera": "union-la-calera.png",
+    "universidad catolica": "universidad-catolica.png",
+    "universidad de chile": "universidad-de-chile.png",
+    "universidad de concepcion": "universidad-de-concepcion.png",
+    "rangers": "rangers.png",
+    "carabobo": "carabobo.png",
+    "guarani": "guarani.png",
+    "vasco da gama": "vasco-da-gama.png",
+    "internacional": "internacional.png",
+    "cruzeiro": "cruzeiro.png",
+    "corinthians": "corinthians.png",
+    "botafogo": "botafogo.png",
+    "melgar": "melgar.png",
+    "alianza lima": "alianza-lima.png",
+    "san lorenzo": "san-lorenzo.png",
+    "san lorenzo de almagro": "san-lorenzo.png",
+    "racing club": "racing-club.png",
+    "lanus": "lanus.png",
+    "independiente": "independiente.png",
+    "estudiantes de la plata": "estudiantes-de-la-plata.png",
+    "general velasquez": "general-velasquez.png",
+    "santiago morning": "santiago-morning.png",
+    "colchagua": "colchagua.png",
+    "recoleta": "recoleta.png"
+};
+
+function mostrarEscudo(nombreEquipo, idImagen) {
+    const imagen = document.getElementById(idImagen);
+    const clave = normalizarNombre(nombreEquipo);
+    const archivo = escudos[clave];
+
+    if (!imagen) return;
+
+    if (archivo) {
+        imagen.src = `escudos-clubes/${archivo}`;
+        imagen.style.display = "block";
+        imagen.onerror = () => {
+            imagen.style.display = "none";
+        };
+    } else {
+        imagen.style.display = "none";
+    }
+}
+
+function mostrarAviso(texto) {
+    document.getElementById("sinPartidos").textContent = texto;
+}
+
+function mostrarPartido() {
+    const partido = seleccionados[indice];
+    respondido = false;
+
+    const fecha = new Date(`${partido.fechaPartido}T12:00:00`);
+    const fechaTexto = fecha.toLocaleDateString("es-CL", {
+        day: "2-digit", month: "2-digit", year: "numeric"
+    });
+    document.getElementById("torneoPartido").textContent =
+        `${partido.competencia} - ${partido.temporada}`;
+    document.getElementById("fechaPartidoInfo").textContent =
+        `Fecha ${partido.fecha} - ${fechaTexto}`;
+    const cancha = partido.temporada === "2021" &&
+  partido.competencia === "Campeonato Nacional"
+    ? canchas2021[partido.fechaPartido]
+    : "";
+
+document.getElementById("estadioPartido").textContent = cancha ? `Estadio: ${cancha}` : "";
+    document.getElementById("local").textContent = partido.local;
+    document.getElementById("visitante").textContent = partido.visita;
+
+    mostrarEscudo(partido.local, "logoLocal");
+    mostrarEscudo(partido.visita, "logoVisitante");
+
+    document.getElementById("respuestaLocal").value = "";
+    document.getElementById("respuestaVisitante").value = "";
+    document.getElementById("respuestaLocal").disabled = false;
+    document.getElementById("respuestaVisitante").disabled = false;
+    document.getElementById("comprobar").disabled = false;
+    document.getElementById("mensaje").textContent = "";
+    document.getElementById("goleadores").classList.add("oculto");
+    document.getElementById("listaAdivinanza").replaceChildren();
+    document.getElementById("agregarGoleador").disabled = false;
+    document.getElementById("mensajeGoleadores").textContent = "";
+    document.getElementById("comprobar").textContent = "COMPROBAR RESULTADO";
+}
+function agregarGoleador() {
+    const fila = document.createElement("div");
+    fila.className = "fila-goleador";
+    const entrada = document.createElement("input");
+    entrada.className = "entrada-goleador";
+    entrada.type = "text";
+    entrada.autocomplete = "off";
+    entrada.placeholder = "Nombre del goleador";
+    entrada.setAttribute("aria-label", "Nombre del goleador que recuerdas");
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.className = "quitar-goleador";
+    quitar.textContent = "×";
+    quitar.setAttribute("aria-label", "Quitar este goleador");
+    quitar.addEventListener("click", () => fila.remove());
+    fila.append(entrada, quitar);
+    document.getElementById("listaAdivinanza").appendChild(fila);
+    entrada.focus();
+}
+function normalizarGoleador(nombre) {
+    return String(nombre || "").replace(/\s*\([^)]*\)/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function listaGoleadoresDisponibles(partido, golesU) {
+    return (partido.goleadoresU || []).length > 0 || golesU === 0;
+}
+function comprobarRespuesta() {
+    if (respondido) { siguientePartido(); return; }
+    const entradaLocal = document.getElementById("respuestaLocal").value.trim();
+    const entradaVisitante = document.getElementById("respuestaVisitante").value.trim();
+    if (!/^\d+$/.test(entradaLocal) || !/^\d+$/.test(entradaVisitante)) {
+        document.getElementById("mensaje").textContent = "Escribe solo números en ambas casillas.";
+        return;
+    }
+    const partido = seleccionados[indice];
+    const correcto = Number(entradaLocal) === partido.golesLocal && Number(entradaVisitante) === partido.golesVisita;
+    const golesU = normalizarNombre(partido.local) === "universidad de chile" ? partido.golesLocal : partido.golesVisita;
+    const datosGoleadoresDisponibles = listaGoleadoresDisponibles(partido, golesU);
+    const nombresIngresados = [...document.querySelectorAll(".entrada-goleador")].map(input => input.value.trim()).filter(Boolean);
+    if (nombresIngresados.length && datosGoleadoresDisponibles) {
+        const esperados = (partido.goleadoresU || []).map(gol => normalizarGoleador(gol.nombre)).sort();
+        const ingresados = nombresIngresados.map(normalizarGoleador).sort();
+        const acertoGoleadores = esperados.length === ingresados.length && esperados.every((nombre, i) => nombre === ingresados[i]);
+        document.getElementById("mensajeGoleadores").textContent = acertoGoleadores ? "¡Adivinaste los goleadores!" : "No coincidieron todos. Abajo puedes ver la lista correcta.";
+    } else if (nombresIngresados.length) {
+        document.getElementById("mensajeGoleadores").textContent = "Chuncho no detalla los goleadores de este partido para compararlos.";
+    }
+    respondido = true;
+    guardarEstadoError(partido, correcto);
+    resultados[indice] = { local: partido.local, visita: partido.visita, pronosticoLocal: Number(entradaLocal), pronosticoVisita: Number(entradaVisitante), golesLocal: Number(partido.golesLocal), golesVisita: Number(partido.golesVisita), correcto };
+    document.getElementById("mensaje").textContent = correcto ? "¡CORRECTO! 🔵🔴" : `INCORRECTO. El resultado era ${partido.golesLocal}-${partido.golesVisita}.`;
+    document.getElementById("mensaje").style.color = correcto ? "#8BE0A5" : "#FF8295";
+    const goleadores = document.getElementById("goleadores");
+    const lista = partido.goleadoresU || [];
+    goleadores.innerHTML = "<strong>Goleadores de Universidad de Chile</strong>";
+    if (lista.length) {
+        lista.forEach(gol => { const linea = document.createElement("p"); linea.textContent = `${gol.nombre} · ${gol.minuto || "minuto no disponible"}`; goleadores.appendChild(linea); });
+    } else {
+        const linea = document.createElement("p");
+        linea.textContent = golesU === 0 ? "La U no anotó en este partido." : "Chuncho no detalla los goleadores de este partido.";
+        goleadores.appendChild(linea);
+    }
+    goleadores.classList.remove("oculto");
+    document.getElementById("respuestaLocal").disabled = true;
+    document.getElementById("respuestaVisitante").disabled = true;
+    document.getElementById("agregarGoleador").disabled = true;
+    document.getElementById("comprobar").disabled = false;
+    document.getElementById("comprobar").textContent = indice === seleccionados.length - 1 ? "VER RESUMEN" : "SIGUIENTE PARTIDO";
+}
+function mostrarResumen() {
+    const zona = document.getElementById("zonaJuego");
+    const aciertos = resultados.filter(resultado => resultado?.correcto).length;
+    const errores = resultados.length - aciertos;
+    const panel = document.getElementById("resumenFinal");
+    zona.classList.add("oculto");
+    panel.classList.remove("oculto");
+    panel.replaceChildren();
+    const titulo = document.createElement("h2");
+    titulo.textContent = repasandoErrores ? "REPASO COMPLETADO" : "¡SECCIÓN COMPLETADA!";
+    const intro = document.createElement("p");
+    intro.textContent = repasandoErrores
+        ? `Volviste a intentar ${resultados.length} partidos fallados.`
+        : `Terminaste ${resultados.length} partidos.`;
+    const estadisticas = document.createElement("div");
+    estadisticas.className = "resumen-stats";
+    [[resultados.length, "Partidos"], [aciertos, "Acertados"], [errores, "Fallados"]].forEach(([valor, etiqueta]) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "resumen-stat";
+        const numero = document.createElement("strong");
+        numero.textContent = valor;
+        const texto = document.createElement("span");
+        texto.textContent = etiqueta;
+        tarjeta.append(numero, texto);
+        estadisticas.appendChild(tarjeta);
+    });
+    let repasar = null;
+    if (errores > 0) {
+        repasar = document.createElement("button");
+        repasar.className = "boton";
+        repasar.type = "button";
+        repasar.textContent = `REPASAR PARTIDOS FALLADOS (${errores})`;
+        repasar.addEventListener("click", iniciarRepasoErrores);
+    }
+    const lista = document.createElement("ol");
+    lista.className = "resumen-lista";
+    resultados.forEach((resultado, i) => {
+        const fila = document.createElement("li");
+        fila.className = resultado.correcto ? "acertado" : "fallado";
+        const nombre = document.createElement("strong");
+        nombre.textContent = `${i + 1}. ${resultado.local} vs ${resultado.visita}`;
+        const detalle = document.createElement("p");
+        detalle.textContent = `Tu pronóstico: ${resultado.pronosticoLocal}-${resultado.pronosticoVisita} · Resultado: ${resultado.golesLocal}-${resultado.golesVisita} · ${resultado.correcto ? "Acertado" : "Fallado"}`;
+        fila.append(nombre, detalle);
+        lista.appendChild(fila);
+    });
+    const volver = document.createElement("a");
+    volver.className = "boton";
+    volver.href = "configuracion.html";
+    volver.textContent = "VOLVER A CONFIGURAR";
+    panel.append(titulo, intro, estadisticas);
+    if (repasar) panel.appendChild(repasar);
+    panel.append(lista, volver);
+}
+function iniciarRepasoErrores() {
+    const fallados = seleccionados.filter((partido, i) => !resultados[i]?.correcto);
+    if (!fallados.length) return;
+    seleccionados = fallados;
+    resultados.length = 0;
+    indice = 0;
+    repasandoErrores = true;
+    document.getElementById("resumenFinal").classList.add("oculto");
+    document.getElementById("zonaJuego").classList.remove("oculto");
+    mostrarPartido();
+}
+function siguientePartido() {
+    indice++;
+    if (indice >= seleccionados.length) {
+        mostrarResumen();
+        return;
+    }
+    mostrarPartido();
+}
+document.querySelectorAll(".marcador-entradas input").forEach(input => {
+    input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^0-9]/g, "").slice(0, 2);
+    });
+});
+iniciar();
+</script>
+
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js")); }</script>
+</body>
+</html>

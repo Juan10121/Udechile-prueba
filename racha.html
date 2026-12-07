@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071B40">
+<title>Racha Total | U-QUIZ</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  .team-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.team-info img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.team-info strong {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .teams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .team {
+    min-width: 0;
+    padding: 12px 5px;
+  }
+
+  .team-info {
+    gap: 4px;
+  }
+
+  .team-info img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .team-info strong {
+    font-size: 13px;
+  }
+}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f7f9ff;background:#050f24;font-family:Arial,Helvetica,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;z-index:-1;background:url("hinchada-celu.png") center 36%/cover no-repeat;opacity:.2}main{width:min(900px,100%);margin:auto;padding:22px 20px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.link{color:#d9e6fb;text-decoration:none;font-weight:bold;font-size:14px}.link:hover{color:#fff}.tag{color:#f02b50;font-size:12px;letter-spacing:3px;font-weight:bold;margin:34px 0 8px}h1{font-size:clamp(32px,7vw,48px);margin:0}h1 span{color:#e31845}.intro{color:#bdcce3;line-height:1.5;margin:10px 0 22px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.stat{background:rgba(16,38,74,.62);border:1px solid #29466e;border-radius:10px;padding:14px 18px}.stat small{display:block;color:#aebfda;font-size:11px;letter-spacing:1.5px}.stat strong{display:block;font-size:26px;margin-top:4px}.bar{height:7px;background:#172a47;border-radius:9px;overflow:hidden;margin:12px 0 4px}.bar span{display:block;height:100%;width:0;background:#e31845;transition:width .2s}.card{background:rgba(16,38,74,.57);border:1px solid #29466e;border-top:4px solid #d7193f;border-radius:12px;padding:22px;margin-top:20px;backdrop-filter:blur(3px)}.meta{color:#ff5a76;font-size:12px;line-height:1.5;letter-spacing:1px;font-weight:bold;margin:0 0 18px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team{background:rgba(7,27,64,.5);border:1px solid #45618a;border-radius:9px;padding:18px 10px;text-align:center;min-height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center}.team small{color:#a9bedb;letter-spacing:2px;font-size:11px;margin-bottom:8px}.team strong{font-size:18px}.inputs{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0}.inputs input{width:72px;height:58px;border-radius:8px;border:2px solid #45618a;background:rgba(5,15,36,.7);color:#fff;text-align:center;font-size:25px;font-weight:bold}.inputs input:focus{outline:none;border-color:#e31845}.dash{font-size:24px;font-weight:bold}.action{display:block;width:100%;border:0;border-radius:7px;padding:15px;background:#d7193f;color:#fff;font-size:14px;font-weight:bold;cursor:pointer}.action:hover{background:#f02b50}.secondary{display:block;width:100%;border:1px solid #5d78a0;border-radius:7px;padding:13px;background:rgba(7,27,64,.7);color:#fff;text-align:center;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:10px}.feedback{text-align:center;line-height:1.6;margin:14px 0 0;font-weight:bold}.feedback.ok{color:#8be0a5}.feedback.bad{color:#ff9bac}.hidden{display:none!important}.finish{text-align:center;padding:28px 12px}.finish h2{font-size:28px;margin-bottom:10px}.finish p{color:#d4e1f5;line-height:1.5;margin:8px 0 20px}.saved-note{color:#aebfda;font-size:12px;text-align:center;margin:18px 0 0}@media(max-width:560px){main{padding:17px 14px 28px}.card{padding:16px}.team{padding:14px 8px}.team strong{font-size:16px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}}
+</style></head>
+<body><main>
+<nav class="top"><a class="link" href="index.html">← Inicio</a><a class="link" href="anuario.html">Ver mi Anuario →</a></nav>
+<p class="tag">NUEVO MODO</p><h1>RACHA <span>TOTAL</span></h1><p class="intro">Adivina el resultado de todos los partidos, en orden aleatorio y sin repetir. Un error reinicia la racha; tus aciertos quedan guardados en el Anuario.</p>
+<div class="stats"><div class="stat"><small>RACHA ACTUAL</small><strong id="racha">0</strong></div><div class="stat"><small>PARTIDOS EN ESTA VUELTA</small><strong id="posicion">—</strong></div></div>
+<div class="bar"><span id="progreso"></span></div>
+<section class="card" id="zonaPregunta">
+<p class="meta" id="meta"></p><div class="teams">
+  <div class="team">
+    <small>LOCAL</small>
+    <div class="team-info">
+      <img id="logoLocal" alt="Escudo del equipo local">
+      <strong id="local"></strong>
+    </div>
+  </div>
+
+  <div class="team">
+    <small>VISITANTE</small>
+    <div class="team-info">
+      <img id="logoVisita" alt="Escudo del equipo visitante">
+      <strong id="visita"></strong>
+    </div>
+  </div>
+</div>
+<div class="inputs"><input id="golesLocal" type="number" min="0" max="99" inputmode="numeric" aria-label="Goles del equipo local"><span class="dash">–</span><input id="golesVisita" type="number" min="0" max="99" inputmode="numeric" aria-label="Goles del equipo visitante"></div>
+<button class="action" id="comprobar">COMPROBAR RESULTADO</button><p class="feedback" id="feedback" aria-live="polite"></p><button class="secondary hidden" id="siguiente">SIGUIENTE PARTIDO</button><button class="action hidden" id="reiniciar">VOLVER A EMPEZAR DESDE CERO</button>
+</section>
+<section class="card finish hidden" id="zonaFinal"><h2>¡Racha completada!</h2><p>Acertaste todos los partidos en esta vuelta. Tus resultados quedaron guardados en el Anuario.</p><button class="action" id="nuevaVuelta">EMPEZAR OTRA VUELTA</button><a class="secondary" href="anuario.html">VER MI ANUARIO</a></section>
+<p class="saved-note">Los aciertos del Anuario se guardan en este dispositivo y no se borran al perder la racha.</p>
+</main>
+<script src="Datos/PARTIDOS.JS"></script>
+<script>
+const partidos=Array.isArray(window.PARTIDOS)?window.PARTIDOS:[];
+const ARCHIVE_KEY="uQuizAnuarioRacha_v1", STATE_KEY="uQuizRachaEstado_v1";
+const registros=partidos.map((p,i)=>({p,id:[p.temporada,p.competencia,p.fechaPartido,p.fecha,p.local,p.visita,p.golesLocal,p.golesVisita,i].join("|" )}));
+const porId=new Map(registros.map(x=>[x.id,x]));
+function leer(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
+const acertados=new Set(leer(ARCHIVE_KEY,[]).filter(id=>porId.has(id)));
+function guardarAnuario(){localStorage.setItem(ARCHIVE_KEY,JSON.stringify([...acertados]))}
+function mezclar(lista){const a=lista.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nuevaEstado(){return{orden:mezclar(registros.map(x=>x.id)),cursor:0,racha:0,estado:"pregunta",respuesta:null}}
+function validarEstado(s){return s&&Array.isArray(s.orden)&&s.orden.length===registros.length&&s.orden.every(id=>porId.has(id))&&Number.isInteger(s.cursor)&&s.cursor>=0&&s.cursor<=s.orden.length&&["pregunta","correcto","error","terminado"].includes(s.estado)}
+let estado=leer(STATE_KEY,null);if(!validarEstado(estado))estado=nuevaEstado();
+function guardarEstado(){localStorage.setItem(STATE_KEY,JSON.stringify(estado))}
+const $=id=>document.getElementById(id);
+const escudos = {
+  "antofagasta": "deportes-antofagasta.png",
+  "concepcion": "deportes-concepcion.png",
+  "copiapo": "deportes-copiapo.png",
+  "curico unido": "curico-unido.png",
+  "everton": "everton.png",
+  "huachipato": "huachipato.png",
+  "iquique": "deportes-iquique.png",
+  "la serena": "la-serena.png",
+  "limache": "deportes-limache.png",
+  "magallanes": "magallanes.png",
+  "nublense": "nublense.png",
+  "o higgins": "ohiggins.png",
+  "palestino": "palestino.png",
+  "san luis": "san-luis-de-quillota.png",
+  "santiago wanderers": "santiago-wanderers.png",
+  "temuco": "deportes-temuco.png",
+  "union espanola": "union-espanola.png",
+  "union la calera": "union-la-calera.png",
+  "universidad catolica": "universidad-catolica.png",
+  "universidad de chile": "universidad-de-chile.png",
+  "universidad de concepcion": "universidad-de-concepcion.png"
+};
+
+function mostrarEscudoRacha(nombre, idImagen) {
+  const imagen = $(idImagen);
+  let clave = String(nombre || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+
+  if (clave.startsWith("deportes ")) {
+    clave = clave.slice("deportes ".length);
+  }
+  if (clave === "union calera") {
+    clave = "union la calera";
+  }
+
+  const archivo = escudos[clave];
+  if (!archivo) {
+    imagen.style.display = "none";
+    return;
+  }
+
+  imagen.src = `escudos-clubes/${archivo}`;
+  imagen.style.display = "block";
+  imagen.onerror = () => {
+    imagen.style.display = "none";
+  };
+}
+function render(){
+  $("racha").textContent=estado.racha;
+  const terminada=estado.estado==="terminado"||estado.cursor>=registros.length;
+  $("zonaPregunta").classList.toggle("hidden",terminada);$("zonaFinal").classList.toggle("hidden",!terminada);
+  if(terminada){$("posicion").textContent=registros.length+" / "+registros.length;$("progreso").style.width="100%";return}
+  const actual=porId.get(estado.orden[estado.cursor]),p=actual.p;
+  $("posicion").textContent=(estado.cursor+1)+" / "+registros.length;
+  const avance=estado.estado==="correcto"?estado.cursor+1:estado.cursor;$("progreso").style.width=(100*avance/registros.length)+"%";
+  $("meta").textContent=[p.competencia,p.temporada,p.fechaPartido].filter(Boolean).join(" · ");
+  $("local").textContent = p.local;
+$("visita").textContent = p.visita;
+mostrarEscudoRacha(p.local, "logoLocal");
+mostrarEscudoRacha(p.visita, "logoVisita");
+  const bloqueado=estado.estado!=="pregunta";
+  $("golesLocal").disabled=bloqueado;$("golesVisita").disabled=bloqueado;$("comprobar").classList.toggle("hidden",bloqueado);
+  $("siguiente").classList.toggle("hidden",estado.estado!=="correcto");$("reiniciar").classList.toggle("hidden",estado.estado!=="error");
+  $("feedback").className="feedback";
+  if(estado.estado==="pregunta"){$("golesLocal").value="";$("golesVisita").value="";$("feedback").textContent=""}
+  if(estado.estado==="correcto"){$("golesLocal").value=estado.respuesta.local;$("golesVisita").value=estado.respuesta.visita;$("feedback").classList.add("ok");$("feedback").textContent="¡Correcto! Partido guardado en tu Anuario."}
+  if(estado.estado==="error"){$("golesLocal").value=estado.respuesta.local;$("golesVisita").value=estado.respuesta.visita;$("feedback").classList.add("bad");$("feedback").textContent="Incorrecto. La racha vuelve a 0. Resultado: "+p.golesLocal+"–"+p.golesVisita+". Tus aciertos guardados siguen en el Anuario."}
+  guardarEstado();
+}
+$("comprobar").addEventListener("click",()=>{
+  if(estado.estado!=="pregunta")return;
+  const a=$("golesLocal").value.trim(),b=$("golesVisita").value.trim();
+  if(!/^\d+$/.test(a)||!/^\d+$/.test(b)){ $("feedback").className="feedback bad";$("feedback").textContent="Escribe los goles de ambos equipos usando solo números.";return }
+  const actual=porId.get(estado.orden[estado.cursor]),p=actual.p;
+  estado.respuesta={local:Number(a),visita:Number(b)};
+  if(estado.respuesta.local===Number(p.golesLocal)&&estado.respuesta.visita===Number(p.golesVisita)){estado.estado="correcto";estado.racha++;acertados.add(actual.id);guardarAnuario()}
+  else{estado.estado="error";estado.racha=0}
+  render();
+});
+$("siguiente").addEventListener("click",()=>{estado.cursor++;estado.respuesta=null;estado.estado=estado.cursor>=registros.length?"terminado":"pregunta";guardarEstado();render()});
+$("reiniciar").addEventListener("click",()=>{estado=nuevaEstado();guardarEstado();render()});
+$("nuevaVuelta").addEventListener("click",()=>{estado=nuevaEstado();guardarEstado();render()});
+for(const input of [$("golesLocal"),$("golesVisita")])input.addEventListener("input",()=>{input.value=input.value.replace(/[^0-9]/g,"").slice(0,2)});
+if(!registros.length){$("meta").textContent="No se encontraron partidos en Datos/PARTIDOS.JS";$("comprobar").disabled=true}else render();
+</script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));</script>
+</body></html>

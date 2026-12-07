@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#071B40">
+<title>Mi Anuario | U-QUIZ</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f7f9ff;background:#050f24;font-family:Arial,Helvetica,sans-serif;position:relative}body:before{content:"";position:fixed;inset:0;z-index:-1;background:url("hinchada-celu.png") center 36%/cover no-repeat;opacity:.2}main{width:min(900px,100%);margin:auto;padding:22px 20px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.link{color:#d9e6fb;text-decoration:none;font-weight:bold;font-size:14px}.link:hover{color:#fff}.tag{color:#f02b50;font-size:12px;letter-spacing:3px;font-weight:bold;margin:34px 0 8px}h1{font-size:clamp(32px,7vw,48px);margin:0}h1 span{color:#e31845}.intro{color:#bdcce3;line-height:1.5;margin:10px 0 20px}.summary{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 24px}.stat{background:rgba(16,38,74,.62);border:1px solid #29466e;border-radius:10px;padding:13px 17px;flex:1;min-width:125px}.stat small{display:block;color:#aebfda;font-size:11px;letter-spacing:1.3px}.stat strong{display:block;font-size:24px;margin-top:5px}.year{margin:25px 0}.year h2{font-size:23px;margin:0 0 12px;border-left:4px solid #d7193f;padding-left:11px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.comp{background:rgba(16,38,74,.56);border:1px solid #29466e;border-radius:10px;padding:15px}.comp header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.comp h3{font-size:16px;margin:0 0 4px}.seasons{color:#adbeda;font-size:11px;line-height:1.4}.count{white-space:nowrap;color:#dce8f8;font-weight:bold;font-size:13px}.bar{height:7px;border-radius:8px;background:#172a47;overflow:hidden;margin:12px 0 8px}.bar span{display:block;height:100%;background:#d7193f}.missing{font-size:12px;color:#c5d3e8;margin:0}.done{border-color:#4c9872}.done .bar span{background:#5bc98a}.empty{text-align:center;color:#c4d1e5;padding:26px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.button{display:inline-block;text-decoration:none;text-align:center;border:0;border-radius:7px;padding:13px 18px;background:#d7193f;color:#fff;font-weight:bold}.button.alt{background:rgba(7,27,64,.75);border:1px solid #45618a}@media(max-width:560px){main{padding:17px 14px 28px}.cards{grid-template-columns:1fr}.year h2{font-size:20px}}
+</style></head>
+<body><main>
+<nav class="top"><a class="link" href="index.html">← Inicio</a><a class="link" href="racha.html">Jugar Racha →</a></nav>
+<p class="tag">TU PROGRESO GUARDADO</p><h1>MI <span>ANUARIO</span></h1><p class="intro">Cada partido que aciertas en Racha Total queda marcado aquí. Tu avance se guarda aunque pierdas la racha.</p>
+<div class="summary"><div class="stat"><small>PARTIDOS COMPLETADOS</small><strong id="totalHechos">0</strong></div><div class="stat"><small>PARTIDOS QUE FALTAN</small><strong id="totalFaltan">0</strong></div><div class="stat"><small>TOTAL DE PARTIDOS</small><strong id="totalPartidos">0</strong></div></div>
+<div id="contenido"></div><div class="actions"><a class="button" href="racha.html">SEGUIR CON MI RACHA</a><a class="button alt" href="index.html">VOLVER AL INICIO</a></div>
+</main><script src="Datos/PARTIDOS.JS"></script>
+<script>
+const matches=Array.isArray(window.PARTIDOS)?window.PARTIDOS:[];const KEY="uQuizAnuarioRacha_v1";
+function readSaved(){try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return new Set(Array.isArray(v)?v:[])}catch{return new Set()}}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+const done=readSaved();const groups=new Map();
+function getYear(p){const m=String(p.temporada||p.fechaPartido||"").match(/(?:19|20)\d{2}/);return m?m[0]:"Sin año"}
+function id(p,i){return[p.temporada,p.competencia,p.fechaPartido,p.fecha,p.local,p.visita,p.golesLocal,p.golesVisita,i].join("|")}
+let completed=0;
+matches.forEach((p,i)=>{const year=getYear(p),comp=p.competencia||"Otra competencia",key=year+"||"+comp;if(!groups.has(key))groups.set(key,{year,comp,items:[],seasons:new Set()});const g=groups.get(key);g.items.push({p,id:id(p,i)});if(p.temporada)g.seasons.add(p.temporada)});
+const known=new Set([...groups.values()].flatMap(g=>g.items.map(x=>x.id)));const totalDone=[...done].filter(x=>known.has(x)).length;
+$("totalHechos").textContent=totalDone;$("totalFaltan").textContent=Math.max(matches.length-totalDone,0);$("totalPartidos").textContent=matches.length;
+const sorted=[...groups.values()].sort((a,b)=>a.year.localeCompare(b.year,"es",{numeric:true})||a.comp.localeCompare(b.comp,"es"));const years=new Map();for(const g of sorted){if(!years.has(g.year))years.set(g.year,[]);years.get(g.year).push(g)}
+const html=[];for(const [year,list] of years){html.push(`<section class="year"><h2>${escapeHTML(year)}</h2><div class="cards">`);for(const g of list){const n=g.items.filter(x=>done.has(x.id)).length,total=g.items.length,pct=total?Math.round(n/total*100):0;const label=/campeonato nacional/i.test(g.comp)?"Liga":g.comp;const seasons=[...g.seasons].join(" · ");html.push(`<article class="comp ${n===total&&total?"done":""}"><header><div><h3>${escapeHTML(label)}</h3><div class="seasons">${escapeHTML(seasons)}</div></div><span class="count">${n} / ${total}</span></header><div class="bar"><span style="width:${pct}%"></span></div><p class="missing">${n===total&&total?"¡Año y competencia completados!":"Faltan "+(total-n)+" partidos"}</p></article>`)}html.push("</div></section>")}
+if(!matches.length)$("contenido").innerHTML='<p class="empty">No se encontraron partidos en Datos/PARTIDOS.JS.</p>';else $("contenido").innerHTML=html.join("");
+function $(id){return document.getElementById(id)}
+</script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));</script>
+</body></html>
+

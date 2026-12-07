@@ -1,0 +1,13 @@
+﻿U-QUIZ como app instalable
+
+La portada incluye el modo clásico, Racha Total y el Anuario.
+
+Racha Total usa todos los partidos de Datos/PARTIDOS.JS. En cada vuelta los mezcla al azar y no repite hasta recorrerlos todos. Un error reinicia la racha a cero.
+
+Cada partido acertado se guarda en el Anuario, agrupado por año y competencia. Los aciertos del Anuario se mantienen aunque se reinicie la racha. El guardado queda en el navegador y dispositivo donde se juega.
+
+Para instalarla:
+1. Sube la carpeta completa a Cloudflare Pages (Direct Upload) para obtener una dirección HTTPS.
+2. En Android, abre esa dirección en Chrome y elige Instalar aplicación (o Añadir a pantalla principal).
+3. En iPhone, abre la dirección en Safari, toca Compartir y elige Añadir a pantalla de inicio.
+4. Ábrela una vez con internet. Después podrá abrirse sin conexión con los archivos guardados en el teléfono.

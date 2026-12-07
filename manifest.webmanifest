@@ -1,0 +1,17 @@
+﻿{
+  "id": "./",
+  "name": "Partidos del Bulla | U-QUIZ",
+  "short_name": "U-QUIZ",
+  "description": "Pon a prueba tu memoria sobre los partidos de Universidad de Chile.",
+  "lang": "es-CL",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050F24",
+  "theme_color": "#071B40",
+  "categories": ["sports", "games"],
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
