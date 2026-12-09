@@ -3,58 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071B40">
-<title>U-QUIZ | Configuración</title>
+<meta name="theme-color" content="#07152f">
+<title>Configurar partida | Universidad de Chile</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #132650; color: rgb(255, 255, 255); font-family: Arial, sans-serif; min-height: 100vh; }
-main { max-width: 850px; margin: auto; padding: 35px 20px; }
-.volver { color: #F02B50; text-decoration: none; font-weight: bold; }
-h1 { font-size: 42px; margin: 35px 0 10px; }
-h1 span { color: #D7193F; }
-.descripcion { color: #ffffff; margin-bottom: 25px; line-height: 1.5; }
-.grupo { background: rgba(14, 9, 82, 0.514); border-left: 4px solid #060231; border-radius: 12px; padding: 30px; margin: 12px 0; }
-.grupo h2 { font-size: 18px; margin-bottom: 16px; }
-.opciones { display: flex; flex-wrap: wrap; gap: 10px; }
-.opcion, .selector-rivales, .control-rivales { background: #001c52; color: rgb(255, 255, 255); border: 1px solid #01245a; padding: 12px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-.opcion:hover, .selector-rivales:hover, .control-rivales:hover { border-color: #ca0025; }
-.opcion.activa { background: #D7193F; border-color: #D7193F; }
-.selector-rivales { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; }
-.panel-rivales { margin-top: 10px; background: #071B40; border: 1px solid #45618A; border-radius: 8px; padding: 12px; }
-.panel-rivales[hidden] { display: none; }
-.acciones-rivales { display: flex; gap: 8px; margin-bottom: 10px; }
-.control-rivales { padding: 8px 10px; font-size: 12px; }
-.lista-rivales { max-height: 260px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
-.rival-opcion { display: flex; align-items: center; gap: 9px; padding: 8px 6px; border-radius: 5px; color: #D8E4F5; font-size: 14px; }
-.rival-opcion:hover {background: rgba(14, 79, 182, 0.795);}
-.rival-opcion input { accent-color: #D7193F; width: 17px; height: 17px; flex: 0 0 auto; }
-.resumen-rivales { color: #B7C5DC; font-size: 13px; margin-top: 8px; }
-button.principal { background: #e4002e; color: white; border: 0; border-radius: 7px; width: 100%; padding: 17px; margin-top: 20px; font-size: 15px; font-weight: bold; cursor: pointer; }
-button.principal:hover { background: #f7002d; }
-#mensaje { color: #db052c; margin-top: 15px; text-align: center; }
-@media(max-width: 550px) {
- h1 { font-size: 32px; }
- .grupo { padding: 17px; }
- .lista-rivales { grid-template-columns: 1fr; }
+:root{--navy:#07152f;--navy-card:rgba(5,19,45,.80);--red:#ed123c;--text:#fff;--muted:#dbe5f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--navy)}
+body{min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;position:relative}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{z-index:0;background:url("hinchada-celu.png") center/cover no-repeat;opacity:.74}
+body::after{z-index:0;background:linear-gradient(90deg,rgba(3,10,26,.18),rgba(3,10,26,.40) 50%,rgba(3,10,26,.18)),linear-gradient(180deg,rgba(3,10,26,.22),rgba(3,10,26,.24) 55%,rgba(3,10,26,.38))}
+main{position:relative;z-index:1;width:min(100%,1480px);margin:auto;padding:16px clamp(18px,5vw,76px) 22px}
+.cabecera-config{position:relative;display:flex;align-items:center;justify-content:center;min-height:66px;margin-bottom:2px}
+.marca-link{display:inline-flex;align-items:center}
+.marca-config{display:block;width:clamp(210px,24vw,285px);max-height:64px;object-fit:contain}
+.volver{position:absolute;left:0;top:50%;transform:translateY(-50%);color:#fff;text-decoration:none;font-weight:800;font-size:11px;letter-spacing:.075em;white-space:nowrap;text-shadow:0 2px 8px #000}
+.intro-config{text-align:center;margin:0 auto 24px}
+h1{font-size:clamp(38px,4.5vw,60px);line-height:1.08;margin:7px 0 7px;font-weight:900;letter-spacing:-.035em}
+h1 span{color:#ff365a}
+.descripcion{color:var(--muted);margin:0 auto;line-height:1.5;font-size:clamp(14px,1.5vw,18px)}
+.bloques-configuracion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.grupo{min-width:0;position:relative;background:var(--navy-card);border:1px solid rgba(216,232,255,.20);border-radius:16px;padding:18px 20px;backdrop-filter:blur(8px);box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.grupo h2{display:flex;align-items:center;gap:13px;font-size:clamp(18px,2vw,23px);margin-bottom:14px;letter-spacing:-.015em}
+.icono-grupo{display:inline-grid;place-items:center;width:33px;height:33px;color:#fff;flex:0 0 33px}
+.icono-grupo svg{width:29px;height:29px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.numero{display:none}
+.opciones{display:flex;flex-wrap:wrap;gap:9px 10px}
+.opcion,.selector-rivales,.control-rivales{color:#fff;border:0;cursor:pointer;font-weight:750;transition:background .16s,transform .16s,box-shadow .16s}
+.opcion{min-height:46px;padding:11px 18px;border-radius:12px;background:rgba(28,49,81,.92);font-size:14px}
+.opcion.activa{background:var(--red);box-shadow:0 6px 16px rgba(237,18,60,.20)}
+.opcion:hover{transform:translateY(-1px);background:#ff2b50}
+.selector-rivales{width:100%;min-height:48px;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-radius:12px;background:var(--red);font-size:15px}
+.selector-rivales:hover{background:#ff2b50}
+.panel-rivales{margin-top:8px;background:rgba(8,24,52,.98);border:1px solid rgba(216,232,255,.16);border-radius:12px;padding:12px}
+.panel-rivales[hidden]{display:none}
+.acciones-rivales,.acciones-grupo{display:flex;flex-wrap:wrap;gap:9px}
+.acciones-rivales{margin-bottom:10px}
+.filtros-rivales{display:flex;gap:8px;margin-bottom:10px;padding:4px;border-radius:11px;background:rgba(27,47,78,.72)}
+.filtro-rival{flex:1;min-height:39px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:#dbe5f4;font-size:13px;font-weight:800;cursor:pointer}
+.filtro-rival.activo{background:var(--red);color:#fff}
+.filtro-rival span{margin-left:5px;opacity:.8;font-size:11px}
+.acciones-grupo{justify-content:flex-end;margin-top:10px}
+.control-rivales{min-height:40px;padding:9px 16px;border-radius:11px;background:#20375c;font-size:13px}
+.control-rivales:hover{background:#2c4a76;transform:translateY(-1px)}
+.grupo-rivales.expandido{z-index:8}
+.grupo-rivales.expandido .panel-rivales{position:absolute;z-index:9;top:calc(100% - 13px);left:0;width:calc(200% + 18px);max-height:min(430px,68vh);overflow:auto;background:rgba(7,21,47,.98);box-shadow:0 18px 48px rgba(0,0,0,.62)}
+.lista-rivales{max-height:260px;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 8px}
+.rival-opcion{min-width:0;min-height:43px;padding:9px 12px;border:0;border-radius:10px;background:rgba(32,55,92,.88);color:#e2eaf7;text-align:left;font-size:13px;font-weight:700;cursor:pointer;transition:background .16s,transform .16s}
+.rival-opcion[aria-pressed="true"]{background:var(--red);color:#fff}
+.rival-opcion:hover{background:#ff2b50;transform:translateY(-1px)}
+.resumen-rivales{color:#b7c5dc;font-size:12px;margin-top:8px}
+button.principal{width:100%;min-height:64px;margin-top:16px;padding:15px;border:0;border-radius:13px;background:var(--red);color:#fff;font-size:clamp(17px,2vw,22px);font-weight:900;letter-spacing:.07em;cursor:pointer;box-shadow:0 10px 28px rgba(237,18,60,.20);transition:background .16s,transform .16s}
+button.principal:hover{background:#ff2b50;transform:translateY(-1px)}
+.estado-guardado{color:#dbe5f4;margin-top:9px;text-align:center;font-size:12px;text-shadow:0 2px 6px #000}
+#mensaje{color:#ffb2c0;margin-top:10px;text-align:center}
+@media(max-width:760px){
+ main{padding:14px 16px 18px}
+ .cabecera-config{min-height:58px;margin-bottom:6px}
+ .marca-config{width:clamp(175px,48vw,230px);max-height:54px}
+ .volver{top:auto;bottom:-2px;left:0;transform:none;font-size:9px}
+ .intro-config{margin-bottom:16px}
+ h1{font-size:clamp(34px,8vw,46px)}
+ .bloques-configuracion{grid-template-columns:1fr;gap:10px}
+ .grupo{padding:15px 16px;border-radius:13px}
+ .grupo h2{font-size:18px;margin-bottom:11px}
+ .opciones{gap:8px}
+ .opcion{min-height:42px;padding:10px 14px;font-size:13px;border-radius:10px}
+ .grupo-rivales.expandido .panel-rivales{top:calc(100% - 13px);width:100%;max-height:58vh}
+ .lista-rivales{grid-template-columns:repeat(2,minmax(0,1fr));max-height:34vh}
+ button.principal{min-height:56px;margin-top:12px}
 }
-body::before { position: relative;
-z-index: 1;
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: url("hinchada-celu.png") center 36% / min(99vw,1000px) auto no-repeat;
-    opacity: .1;
-    
-}
-@media (max-width: 450px) {
-  body::before {
-    background-image: url("hinchada-celu.png");
-    background-position: center;
-    background-size: cover;
-  }
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -64,31 +83,45 @@ z-index: 1;
 </head>
 <body>
 <main>
+<header class="cabecera-config">
+<a class="marca-link" href="index.html" aria-label="Volver al inicio"><img class="marca-config" src="assets/marca-udechile.png" alt="Universidad de Chile"></a>
 <a class="volver" href="index.html">← VOLVER AL INICIO</a>
+</header>
+<div class="intro-config">
 <h1>Configurar <span>Partida</span></h1>
-<p class="descripcion">Elige qué partidos de Universidad de Chile. </p>
+<p class="descripcion">Elige temporadas, competencias, rivales y cantidad de preguntas.</p>
+</div>
+<div class="bloques-configuracion">
 <section class="grupo">
-<h2>1  Temporadas</h2>
+<h2><span class="icono-grupo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span>Temporadas</h2>
 <div class="opciones" id="temporadas"></div>
+<div class="acciones-grupo"><button class="control-rivales" id="seleccionarTemporadas" type="button">Incluir todas</button><button class="control-rivales" id="quitarTemporadas" type="button">Quitar todas</button></div>
 </section>
 <section class="grupo">
-<h2>2  Competencias</h2>
+<h2><span class="icono-grupo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg></span>Competencias</h2>
 <div class="opciones" id="competencias"></div>
+<div class="acciones-grupo"><button class="control-rivales" id="seleccionarCompetencias" type="button">Incluir todas</button><button class="control-rivales" id="quitarCompetencias" type="button">Quitar todas</button></div>
 </section>
-<section class="grupo">
-<h2>3  Rivales</h2>
+<section class="grupo grupo-rivales" id="grupoRivales">
+<h2><span class="icono-grupo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14a5.5 5.5 0 0 1 3.5 5"/></svg></span>Rivales</h2>
 <button class="selector-rivales" id="abrirRivales" type="button" aria-expanded="false" aria-controls="panelRivales"><span id="textoSelectorRivales">Todos los rivales incluidos</span><span aria-hidden="true">⌄</span></button>
 <div class="panel-rivales" id="panelRivales" hidden>
 <div class="acciones-rivales"><button class="control-rivales" id="seleccionarTodos" type="button">Incluir todos</button><button class="control-rivales" id="quitarTodos" type="button">Quitar todos</button></div>
+<div class="filtros-rivales" role="tablist" aria-label="Filtrar equipos rivales">
+<button class="filtro-rival activo" id="filtroNacionales" type="button" role="tab" aria-selected="true">Nacionales <span id="cuentaNacionales"></span></button>
+<button class="filtro-rival" id="filtroInternacionales" type="button" role="tab" aria-selected="false">Internacionales <span id="cuentaInternacionales"></span></button>
+</div>
 <div class="lista-rivales" id="listaRivales"></div>
 <p class="resumen-rivales" id="resumenRivales"></p>
 </div>
 </section>
 <section class="grupo">
-<h2>4  Cantidad de preguntas</h2>
+<h2><span class="icono-grupo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 1 1 4.7 1.8c-1.2 1.1-2.2 1.5-2.2 3.2M12 17.5h.01"/></svg></span>Cantidad de preguntas</h2>
 <div class="opciones" id="cantidad"></div>
 </section>
+</div>
 <button class="principal" onclick="continuar()">CONTINUAR</button>
+<p class="estado-guardado">La selección se guarda automáticamente en este dispositivo.</p>
 <p id="mensaje" role="status"></p>
 </main>
 <script src="Datos/PARTIDOS.JS"></script>
@@ -107,7 +140,7 @@ function temporadaEnRango(temporada) {
     const coincidencia = String(temporada).match(/^(\d{4})/);
     if (!coincidencia) return false;
     const anio = Number(coincidencia[1]);
-    return anio >= 2017 && anio <= 2025;
+    return anio >= 2017 && anio <= new Date().getFullYear();
 }
 function esLaU(nombre) {
     return normalizarNombre(nombre) === "universidad de chile";
@@ -123,21 +156,62 @@ partidosEnRango.forEach(partido => {
     if (!rivalesMap.has(clave)) rivalesMap.set(clave, rival);
 });
 const rivales = [...rivalesMap.entries()].sort((a, b) => a[1].localeCompare(b[1], "es"));
-const seleccion = {
-    temporadas: new Set(temporadas),
-    competencias: new Set(competencias),
-    rivales: new Set(rivales.map(([clave]) => clave)),
-    cantidad: "todas"
+const competenciasNacionales = new Set(["Campeonato Nacional", "Copa Chile", "Copa de la Liga", "Supercopa"]);
+const rivalesNacionales = new Set();
+partidosEnRango.forEach(partido => {
+    if (!competenciasNacionales.has(partido.competencia)) return;
+    const rival = esLaU(partido.local) ? partido.visita : partido.local;
+    if (!esLaU(rival)) rivalesNacionales.add(normalizarNombre(rival));
+});
+const equiposPorFiltro = {
+    nacionales: rivales.filter(([clave]) => rivalesNacionales.has(clave)),
+    internacionales: rivales.filter(([clave]) => !rivalesNacionales.has(clave))
 };
+const cantidadesDisponibles = ["1", "5", "10", "20", "50", "todas"];
+let configuracionGuardada = null;
+try { configuracionGuardada = JSON.parse(localStorage.getItem("configuracionUQuiz") || "null"); } catch (error) {}
+const partidosHasta2025 = partidosEnRango.filter(p => Number(String(p.temporada).match(/^(\d{4})/)?.[1]) <= 2025);
+const temporadasHasta2025 = [...new Set(partidosHasta2025.map(p => p.temporada))];
+const competenciasHasta2025 = [...new Set(partidosHasta2025.map(p => p.competencia))];
+const rivalesHasta2025 = new Set();
+partidosHasta2025.forEach(partido => {
+    const rival = esLaU(partido.local) ? partido.visita : partido.local;
+    if (!esLaU(rival)) rivalesHasta2025.add(normalizarNombre(rival));
+});
+function restaurarGrupo(clave, opciones, anteriores, normalizar = valor => valor) {
+    if (!Array.isArray(configuracionGuardada?.[clave])) return opciones;
+    const guardadas = new Set(configuracionGuardada[clave].map(normalizar));
+    const validas = new Set(opciones.map(normalizar));
+    const resultado = new Set([...guardadas].filter(valor => validas.has(valor)));
+    if (anteriores.every(valor => guardadas.has(normalizar(valor)))) {
+        opciones.forEach(valor => resultado.add(normalizar(valor)));
+    }
+    return [...resultado];
+}
+const seleccion = {
+    temporadas: new Set(restaurarGrupo("temporadas", temporadas, temporadasHasta2025)),
+    competencias: new Set(restaurarGrupo("competencias", competencias, competenciasHasta2025)),
+    rivales: new Set(restaurarGrupo("rivales", rivales.map(([clave]) => clave), [...rivalesHasta2025], normalizarNombre)),
+    cantidad: cantidadesDisponibles.includes(configuracionGuardada?.cantidad) ? configuracionGuardada.cantidad : "todas"
+};
+function guardarConfiguracion() {
+    localStorage.setItem("configuracionUQuiz", JSON.stringify({
+        temporadas: [...seleccion.temporadas],
+        competencias: [...seleccion.competencias],
+        rivales: [...seleccion.rivales],
+        cantidad: seleccion.cantidad
+    }));
+}
 function crearBotones(grupo, opciones, valores = opciones) {
     const contenedor = document.getElementById(grupo);
     opciones.forEach((nombre, indice) => {
         const boton = document.createElement("button");
         const valor = valores[indice];
         boton.type = "button";
-        boton.className = "opcion" + (grupo !== "cantidad" || indice === opciones.length - 1 ? " activa" : "");
+        const activo = grupo === "cantidad" ? seleccion.cantidad === valor : seleccion[grupo].has(valor);
+        boton.className = "opcion" + (activo ? " activa" : "");
         boton.textContent = nombre;
-        boton.setAttribute("aria-pressed", String(grupo !== "cantidad" || indice === opciones.length - 1));
+        boton.setAttribute("aria-pressed", String(activo));
         boton.addEventListener("click", () => {
             if (grupo === "cantidad") {
                 seleccion.cantidad = valor;
@@ -146,7 +220,8 @@ function crearBotones(grupo, opciones, valores = opciones) {
                     b.setAttribute("aria-pressed", "false");
                 });
                 boton.classList.add("activa");
-                boton.setAttribute("aria-pressed", String(grupo !== "cantidad" || indice === opciones.length - 1));
+                boton.setAttribute("aria-pressed", "true");
+                guardarConfiguracion();
                 return;
             }
             const conjunto = seleccion[grupo];
@@ -154,31 +229,64 @@ function crearBotones(grupo, opciones, valores = opciones) {
             if (estabaActivo) conjunto.delete(valor); else conjunto.add(valor);
             boton.classList.toggle("activa", !estabaActivo);
             boton.setAttribute("aria-pressed", String(!estabaActivo));
+            guardarConfiguracion();
         });
         contenedor.appendChild(boton);
     });
 }
 crearBotones("temporadas", temporadas);
 crearBotones("competencias", competencias);
-crearBotones("cantidad", ["1", "5", "10", "20", "50", "Todas"], ["1", "5", "10", "20", "50", "todas"]);
-const listaRivales = document.getElementById("listaRivales");
-rivales.forEach(([clave, nombre]) => {
-    const etiqueta = document.createElement("label");
-    etiqueta.className = "rival-opcion";
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = true;
-    checkbox.value = clave;
-    checkbox.addEventListener("change", () => {
-        if (checkbox.checked) seleccion.rivales.add(clave);
-        else seleccion.rivales.delete(clave);
-        actualizarResumenRivales();
+crearBotones("cantidad", ["1", "5", "10", "20", "50", "Todas"], cantidadesDisponibles);
+function establecerTodas(grupo, opciones, incluir) {
+    const conjunto = seleccion[grupo];
+    if (incluir) opciones.forEach(valor => conjunto.add(valor));
+    else conjunto.clear();
+    document.getElementById(grupo).querySelectorAll("button").forEach((boton, indice) => {
+        const activo = conjunto.has(opciones[indice]);
+        boton.classList.toggle("activa", activo);
+        boton.setAttribute("aria-pressed", String(activo));
     });
-    const texto = document.createElement("span");
-    texto.textContent = nombre;
-    etiqueta.append(checkbox, texto);
-    listaRivales.appendChild(etiqueta);
-});
+    guardarConfiguracion();
+}
+document.getElementById("seleccionarTemporadas").addEventListener("click", () => establecerTodas("temporadas", temporadas, true));
+document.getElementById("quitarTemporadas").addEventListener("click", () => establecerTodas("temporadas", temporadas, false));
+document.getElementById("seleccionarCompetencias").addEventListener("click", () => establecerTodas("competencias", competencias, true));
+document.getElementById("quitarCompetencias").addEventListener("click", () => establecerTodas("competencias", competencias, false));
+const listaRivales = document.getElementById("listaRivales");
+let filtroRivalesActual = "nacionales";
+function renderizarRivales() {
+    listaRivales.replaceChildren();
+    equiposPorFiltro[filtroRivalesActual].forEach(([clave, nombre]) => {
+        const boton = document.createElement("button");
+        const incluido = seleccion.rivales.has(clave);
+        boton.type = "button";
+        boton.className = "rival-opcion";
+        boton.textContent = nombre;
+        boton.setAttribute("aria-pressed", String(incluido));
+        boton.addEventListener("click", () => {
+            if (seleccion.rivales.has(clave)) seleccion.rivales.delete(clave);
+            else seleccion.rivales.add(clave);
+            renderizarRivales();
+            actualizarResumenRivales();
+            guardarConfiguracion();
+        });
+        listaRivales.appendChild(boton);
+    });
+}
+function seleccionarFiltroRivales(filtro) {
+    filtroRivalesActual = filtro;
+    const nacionales = filtro === "nacionales";
+    document.getElementById("filtroNacionales").classList.toggle("activo", nacionales);
+    document.getElementById("filtroNacionales").setAttribute("aria-selected", String(nacionales));
+    document.getElementById("filtroInternacionales").classList.toggle("activo", !nacionales);
+    document.getElementById("filtroInternacionales").setAttribute("aria-selected", String(!nacionales));
+    renderizarRivales();
+}
+document.getElementById("filtroNacionales").addEventListener("click", () => seleccionarFiltroRivales("nacionales"));
+document.getElementById("filtroInternacionales").addEventListener("click", () => seleccionarFiltroRivales("internacionales"));
+document.getElementById("cuentaNacionales").textContent = `(${equiposPorFiltro.nacionales.length})`;
+document.getElementById("cuentaInternacionales").textContent = `(${equiposPorFiltro.internacionales.length})`;
+renderizarRivales();
 function actualizarResumenRivales() {
     const total = rivales.length;
     const incluidos = seleccion.rivales.size;
@@ -192,35 +300,29 @@ document.getElementById("abrirRivales").addEventListener("click", () => {
     const panel = document.getElementById("panelRivales");
     const abrir = panel.hidden;
     panel.hidden = !abrir;
+    document.getElementById("grupoRivales").classList.toggle("expandido", abrir);
     document.getElementById("abrirRivales").setAttribute("aria-expanded", String(abrir));
 });
 document.getElementById("seleccionarTodos").addEventListener("click", () => {
-    rivales.forEach(([clave]) => seleccion.rivales.add(clave));
-    listaRivales.querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = true);
+    equiposPorFiltro[filtroRivalesActual].forEach(([clave]) => seleccion.rivales.add(clave));
+    renderizarRivales();
     actualizarResumenRivales();
+    guardarConfiguracion();
 });
 document.getElementById("quitarTodos").addEventListener("click", () => {
-    seleccion.rivales.clear();
-    listaRivales.querySelectorAll("input[type=checkbox]").forEach(cb => cb.checked = false);
+    equiposPorFiltro[filtroRivalesActual].forEach(([clave]) => seleccion.rivales.delete(clave));
+    renderizarRivales();
     actualizarResumenRivales();
+    guardarConfiguracion();
 });
-document.getElementById("cantidad").querySelectorAll("button").forEach((b, i, botones) => {
-    if (i === botones.length - 1) b.setAttribute("aria-pressed", "true");
-    else b.setAttribute("aria-pressed", "false");
-});
+guardarConfiguracion();
 function continuar() {
     const mensaje = document.getElementById("mensaje");
     if (!seleccion.temporadas.size || !seleccion.competencias.size || !seleccion.rivales.size) {
         mensaje.textContent = "Deja incluida al menos una temporada, competencia y rival.";
         return;
     }
-    const configuracion = {
-        temporadas: [...seleccion.temporadas],
-        competencias: [...seleccion.competencias],
-        rivales: [...seleccion.rivales],
-        cantidad: seleccion.cantidad
-    };
-    localStorage.setItem("configuracionUQuiz", JSON.stringify(configuracion));
+    guardarConfiguracion();
     window.location.href = "juego.html";
 }
 </script>
