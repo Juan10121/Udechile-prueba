@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v24';
+const CACHE_NAME = 'u-quiz-app-v25';
 
 const APP_FILES = [
   "./configuracion.html",
