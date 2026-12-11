@@ -1,4 +1,4 @@
-﻿
+
 window.PARTIDOS = [
     {
         temporada: "2017 Clausura",
@@ -505,6 +505,7 @@ window.PARTIDOS = [
         golesLocal: 2,
         golesVisita: 1,
         goleadoresU: [
+            { nombre: "Jorge Deschamps (autogol)", minuto: 28 },
             { nombre: "Yeferson Soteldo", minuto: 41 }
         ]
     },
@@ -1054,7 +1055,7 @@ window.PARTIDOS = [
   golesLocal: 0,
   golesVisita: 1,
   goleadoresU: [
-    { nombre: "Ángelo Araos", minuto: null }
+    { nombre: "Ángelo Araos", minuto: 76 }
   ]
 },
 {
@@ -1067,7 +1068,7 @@ window.PARTIDOS = [
   golesLocal: 1,
   golesVisita: 1,
   goleadoresU: [
-    { nombre: "David Pizarro", minuto: null }
+    { nombre: "David Pizarro", minuto: 10 }
   ]
 },
 {
@@ -1573,7 +1574,6 @@ window.PARTIDOS = [
   goleadoresU: [
     { nombre: "Joaquín Larrivey", minuto: 14 },
     { nombre: "Joaquín Larrivey", minuto: 27 },
-    { nombre: "José Rojas", minuto: 37 },
     { nombre: "Ángelo Henríquez", minuto: 48 },
     { nombre: "Joaquín Larrivey", minuto: 81 },
     { nombre: "Joaquín Larrivey", minuto: 88 }
@@ -1589,12 +1589,9 @@ window.PARTIDOS = [
   golesLocal: 3,
   golesVisita: 0,
   goleadoresU: [
-    { nombre: "Joaquín Larrivey", minuto: 14 },
-    { nombre: "Joaquín Larrivey", minuto: 27 },
-    { nombre: "José Rojas", minuto: 37 },
-    { nombre: "Ángelo Henríquez", minuto: 48 },
-    { nombre: "Joaquín Larrivey", minuto: 81 },
-    { nombre: "Joaquín Larrivey", minuto: 88 }
+    { nombre: " Diego Carrasco", minuto: 24 },
+    { nombre: "Pablo Aránguiz ", minuto: 84 },
+    { nombre: "Matías Rodríguez ", minuto: 89 },
   ]
 },
 {
@@ -2453,7 +2450,7 @@ window.PARTIDOS = [
   visita: "Universidad de Chile",
   golesLocal: 4,
   golesVisita: 1,
-  goleadoresU: [{ nombre: "Cristián Palacios", minuto: null }]
+  goleadoresU: [{ nombre: "Cristián Palacios", minuto: 70}]
 },
 {
   temporada: "2022",
@@ -4633,34 +4630,650 @@ window.PARTIDOS = [
     golesLocal: 3,
     golesVisita: 0,
     goleadoresU: [
-        { nombre: "Matías Sepúlveda", minuto: null },
-        { nombre: "Nicolás Guerra", minuto: null },
-        { nombre: "Lucas Assadi", minuto: null }
+        { nombre: "Matías Sepúlveda", minuto: 18 },
+        { nombre: "Nicolás Guerra", minuto: 37 },
+        { nombre: "Lucas Assadi", minuto: 50 }
     ],
     nota: "Chuncho confirma los goleadores, pero no especifica los minutos en su ficha de campaña."
 },
 {
-    temporada: "2017",
-    competencia: "Copa Sudamericana",
-    fecha: "Primera Fase - Ida",
-    fechaPartido: "2017-04-05",
-    local: "Corinthians",
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 1,
+    fechaPartido: "2026-01-30",
+    local: "Universidad de Chile",
+    visita: "Audax Italiano",
+    golesLocal: 0,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 2,
+    fechaPartido: "2026-02-08",
+    local: "Huachipato",
+    visita: "Universidad de Chile",
+    golesLocal: 2,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 12 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 3,
+    fechaPartido: "2026-02-13",
+    local: "Palestino",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 4,
+    fechaPartido: "2026-02-22",
+    local: "Universidad de Chile",
+    visita: "Limache",
+    golesLocal: 2,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Javier Altamirano", minuto: 27 },
+        { nombre: "Nicolás Ramírez", minuto: 54 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 5,
+    fechaPartido: "2026-03-01",
+    local: "Colo Colo",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Matías Zaldivia", minuto: 68 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 6,
+    fechaPartido: "2026-03-09",
+    local: "Universidad de Chile",
+    visita: "Universidad de Concepción",
+    golesLocal: 1,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 55 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 7,
+    fechaPartido: "2026-03-14",
+    local: "Coquimbo Unido",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Maximiliano Guerrero", minuto: 76 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 8,
+    fechaPartido: "2026-04-05",
+    local: "Universidad de Chile",
+    visita: "La Serena",
+    golesLocal: 4,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Fabián Hormazábal", minuto: 49 },
+        { nombre: "Maximiliano Guerrero", minuto: 55 },
+        { nombre: "Javier Altamirano", minuto: 67 },
+        { nombre: "Agustín Arce", minuto: 93 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 9,
+    fechaPartido: "2026-04-12",
+    local: "Ñublense",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 10,
+    fechaPartido: "2026-04-18",
+    local: "Everton",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 11,
+    fechaPartido: "2026-04-25",
+    local: "Universidad de Chile",
+    visita: "Universidad Católica",
+    golesLocal: 1,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Juan Martín Lucero", minuto: 15 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 12,
+    fechaPartido: "2026-05-17",
+    local: "Cobresal",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 13,
+    fechaPartido: "2026-06-18",
+    local: "Universidad de Chile",
+    visita: "O'Higgins",
+    golesLocal: 2,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Bianneider Tamayo", minuto: 36 },
+        { nombre: "Ignacio Vásquez", minuto: 84 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 14,
+    fechaPartido: "2026-05-30",
+    local: "Universidad de Chile",
+    visita: "Concepción",
+    golesLocal: 2,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 24 },
+        { nombre: "Eduardo Vargas", minuto: 84 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 15,
+    fechaPartido: "2026-06-14",
+    local: "Unión La Calera",
+    visita: "Universidad de Chile",
+    golesLocal: 2,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Nicolás Ramírez", minuto: 6 },
+        { nombre: "Eduardo Vargas", minuto: 16 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 16,
+    fechaPartido: "2026-07-26",
+    local: "Audax Italiano",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Agustín Arce", minuto: 22 },
+        { nombre: "Eduardo Vargas", minuto: 76 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 17,
+    fechaPartido: "2026-08-02",
+    local: "Universidad de Chile",
+    visita: "Huachipato",
+    golesLocal: 2,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 53 },
+        { nombre: "Marcelo Morales", minuto: 65 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 18,
+    fechaPartido: "2026-08-09",
+    local: "Universidad de Chile",
+    visita: "Palestino",
+    golesLocal: 2,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Agustín Arce", minuto: 17 },
+        { nombre: "Eduardo Vargas", minuto: 24 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 19,
+    fechaPartido: "2026-08-15",
+    local: "Limache",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 3,
+    goleadoresU: [
+        { nombre: "Fabián Hormazábal", minuto: "45+2" },
+        { nombre: "Agustín Arce", minuto: 75 },
+        { nombre: "Gonzalo Reyna", minuto: 90 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 20,
+    fechaPartido: "2026-08-23",
+    local: "Universidad de Chile",
+    visita: "Colo Colo",
+    golesLocal: 1,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Charles Aránguiz", minuto: "45+3" }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 21,
+    fechaPartido: "2026-08-30",
+    local: "Universidad de Concepción",
+    visita: "Universidad de Chile",
+    golesLocal: 2,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Matías Zaldivia", minuto: 90 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 22,
+    fechaPartido: "2026-09-05",
+    local: "Universidad de Chile",
+    visita: "Coquimbo Unido",
+    golesLocal: 4,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 63 },
+        { nombre: "Juan Martín Lucero", minuto: 85 },
+        { nombre: "Juan Martín Lucero", minuto: 90 },
+        { nombre: "Octavio Rivero", minuto: 97 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 23,
+    fechaPartido: "2026-09-13",
+    local: "La Serena",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 3,
+    goleadoresU: [
+        { nombre: "Agustín Arce", minuto: 47 },
+        { nombre: "Fabián Hormazábal", minuto: 54 },
+        { nombre: "Igor Lichnovsky", minuto: 94 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 24,
+    fechaPartido: "2026-10-12",
+    local: "Universidad de Chile",
+    visita: "Ñublense",
+    golesLocal: 6,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Maximiliano Guerrero", minuto: 12 },
+        { nombre: "Maximiliano Guerrero", minuto: 37 },
+        { nombre: "Agustín Arce", minuto: 55 },
+        { nombre: "Gonzalo Reyna", minuto: 72 },
+        { nombre: "Eduardo Vargas", minuto: 75 },
+        { nombre: "Fabián Hormazábal", minuto: 85 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 25,
+    fechaPartido: "2026-10-26",
+    local: "Universidad de Chile",
+    visita: "Everton",
+    golesLocal: 4,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 30 },
+        { nombre: "Eduardo Vargas", minuto: "45+4" },
+        { nombre: "Agustín Arce", minuto: 59 },
+        { nombre: "Eduardo Vargas", minuto: 80 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 26,
+    fechaPartido: "2026-11-01",
+    local: "Universidad Católica",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 27,
+    fechaPartido: "2026-11-08",
+    local: "Universidad de Chile",
+    visita: "Cobresal",
+    golesLocal: 2,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Steffan Pino (en contra)", minuto: 14 },
+        { nombre: "Igor Lichnovsky", minuto: 89 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 28,
+    fechaPartido: "2026-11-21",
+    local: "O'Higgins",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 75 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 29,
+    fechaPartido: "2026-11-29",
+    local: "Concepción",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 5,
+    goleadoresU: [
+        { nombre: "Charles Aránguiz", minuto: 19 },
+        { nombre: "Nicolás Fernández", minuto: 22 },
+        { nombre: "Maximiliano Guerrero", minuto: 38 },
+        { nombre: "Maximiliano Guerrero", minuto: 42 },
+        { nombre: "Octavio Rivero", minuto: 94 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Campeonato Nacional",
+    fecha: 30,
+    fechaPartido: "2026-12-06",
+    local: "Universidad de Chile",
+    visita: "Unión La Calera",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: [
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 1,
+    fechaPartido: "2026-06-21",
+    local: "Universidad de Chile",
+    visita: "Santiago Wanderers",
+    golesLocal: 4,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Cristopher Valenzuela (en contra)", minuto: 21 },
+        { nombre: "Maximiliano Guerrero", minuto: 41 },
+        { nombre: "Agustín Arce", minuto: 48 },
+        { nombre: "Ignacio Vásquez", minuto: 89 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 2,
+    fechaPartido: "2026-06-24",
+    local: "Unión La Calera",
+    visita: "Universidad de Chile",
+    golesLocal: 3,
+    golesVisita: 3,
+    goleadoresU: [
+        { nombre: "Agustín Arce", minuto: 6 },
+        { nombre: "Ignacio Vásquez", minuto: 74 },
+        { nombre: "Ignacio Vásquez", minuto: 84 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 3,
+    fechaPartido: "2026-06-28",
+    local: "Universidad de Chile",
+    visita: "Unión San Felipe",
+    golesLocal: 2,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Juan Martín Lucero", minuto: 41 },
+        { nombre: "Agustín Arce", minuto: 46 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 4,
+    fechaPartido: "2026-07-01",
+    local: "Universidad de Chile",
+    visita: "Unión La Calera",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 5,
+    fechaPartido: "2026-07-05",
+    local: "Santiago Wanderers",
+    visita: "Universidad de Chile",
+    golesLocal: 2,
+    golesVisita: 3,
+    goleadoresU: [
+        { nombre: "Maximiliano Guerrero", minuto: 12 },
+        { nombre: "Maximiliano Guerrero", minuto: "45+2" },
+        { nombre: "Javier Altamirano", minuto: 54 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 6,
+    fechaPartido: "2026-08-05",
+    local: "Unión San Felipe",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Nicolás Fernández", minuto: 8 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 7,
+    fechaPartido: "2026-09-24",
+    local: "Everton",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Juan Martín Lucero", minuto: 61 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 8,
+    fechaPartido: "2026-09-27",
+    local: "Universidad de Chile",
+    visita: "Everton",
+    golesLocal: 1,
+    golesVisita: 1,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: "45+2" }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 9,
+    fechaPartido: "2026-10-07",
+    local: "Antofagasta",
     visita: "Universidad de Chile",
     golesLocal: 2,
     golesVisita: 0,
     goleadoresU: []
 },
 {
-    temporada: "2017",
-    competencia: "Copa Sudamericana",
-    fecha: "Primera Fase - Vuelta",
-    fechaPartido: "2017-05-10",
+    temporada: "2026",
+    competencia: "Copa Chile",
+    fecha: 10,
+    fechaPartido: "2026-10-21",
     local: "Universidad de Chile",
-    visita: "Corinthians",
+    visita: "Antofagasta",
+    golesLocal: 4,
+    golesVisita: 0,
+    goleadoresU: [
+        { nombre: "Octavio Rivero", minuto: "45+2" },
+        { nombre: "Octavio Rivero", minuto: 57 },
+        { nombre: "Agustín Arce", minuto: 77 },
+        { nombre: "Eduardo Vargas", minuto: 80 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa de la Liga",
+    fecha: 1,
+    fechaPartido: "2026-03-20",
+    local: "Universidad de Chile",
+    visita: "La Serena",
+    golesLocal: 2,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Maximiliano Guerrero", minuto: 19 },
+        { nombre: "Eduardo Vargas", minuto: 53 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa de la Liga",
+    fecha: 2,
+    fechaPartido: "2026-03-24",
+    local: "Universidad de Chile",
+    visita: "Unión La Calera",
+    golesLocal: 0,
+    golesVisita: 1,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Copa de la Liga",
+    fecha: 3,
+    fechaPartido: "2026-03-31",
+    local: "Audax Italiano",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 3,
+    goleadoresU: [
+        { nombre: "Agustín Arce", minuto: 6 },
+        { nombre: "Maximiliano Guerrero", minuto: 24 },
+        { nombre: "Marcelo Morales", minuto: 55 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa de la Liga",
+    fecha: 4,
+    fechaPartido: "2026-05-03",
+    local: "La Serena",
+    visita: "Universidad de Chile",
+    golesLocal: 0,
+    golesVisita: 5,
+    goleadoresU: [
+        { nombre: "Agustín Arce", minuto: 11 },
+        { nombre: "Juan Martín Lucero", minuto: 31 },
+        { nombre: "Iván Vásquez", minuto: 41 },
+        { nombre: "Maximiliano Guerrero", minuto: 61 },
+        { nombre: "Maximiliano Guerrero", minuto: 64 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa de la Liga",
+    fecha: 5,
+    fechaPartido: "2026-05-10",
+    local: "Unión La Calera",
+    visita: "Universidad de Chile",
+    golesLocal: 1,
+    golesVisita: 0,
+    goleadoresU: []
+},
+{
+    temporada: "2026",
+    competencia: "Copa de la Liga",
+    fecha: 6,
+    fechaPartido: "2026-06-07",
+    local: "Universidad de Chile",
+    visita: "Audax Italiano",
+    golesLocal: 2,
+    golesVisita: 2,
+    goleadoresU: [
+        { nombre: "Eduardo Vargas", minuto: 31 },
+        { nombre: "Lucas Romero", minuto: 91 }
+    ]
+},
+{
+    temporada: "2026",
+    competencia: "Copa Sudamericana",
+    fecha: 1,
+    fechaPartido: "2026-03-04",
+    local: "Universidad de Chile",
+    visita: "Palestino",
     golesLocal: 1,
     golesVisita: 2,
-    goleadoresU:  { nombre: "Felipe Mora", minuto: 63 }
+    goleadoresU: [
+        { nombre: "Maximiliano Guerrero", minuto: 94 }
+    ]
 },
-
 
 ];
