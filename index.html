@@ -88,7 +88,7 @@ h1 span:last-child{margin-top:10px;color:var(--red-bright)}
 }
 .cta-arrow svg{display:block;width:17px;height:17px}
 .boton:hover .cta-arrow{transform:translateX(3px);background:#fff;color:var(--red)}
-.accesos-modo{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.accesos-modo{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .accesos-modo a{
   display:inline-flex;align-items:center;justify-content:center;min-height:48px;
   padding:10px 17px;border:1px solid #eaf1ffb0;border-radius:10px;
@@ -138,6 +138,9 @@ footer{margin-top:auto;padding-top:12px;text-align:center;color:#ffffffd9;font-s
   .detalle{margin-top:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+.boton {
+    margin-top: 15px; /* Espacio por encima del botón */
+}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
@@ -155,8 +158,8 @@ footer{margin-top:auto;padding-top:12px;text-align:center;color:#ffffffd9;font-s
     <div class="copy">
       <p class="eyebrow">EL DESAFÍO AZUL</p>
       <h1><span>Partidos</span><span>del Bulla</span></h1>
-      <p class="sub">U-QUIZ&nbsp; · &nbsp;RESULTADOS DEL LEÓN</p>
-      <p class="desc">La historia azul, partido a partido. ¿Cuánto recuerdas de la U?</p>
+      
+      
       <div class="acciones">
         <a class="boton" href="configuracion.html">COMENZAR A JUGAR<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
@@ -165,11 +168,11 @@ footer{margin-top:auto;padding-top:12px;text-align:center;color:#ffffffd9;font-s
         <a href="anuario.html">▤ &nbsp;VER MI ANUARIO</a>
         <a href="juego.html?modo=repaso">⟲ &nbsp;REPASAR ERRORES <span id="contadorErrores"></span></a>
       </nav>
-      <div class="detalle"><i></i> DESDE 2017&nbsp; · &nbsp;PURA PASIÓN AZUL</div>
+      <div class="detalle"><i></i> DESDE 1927&nbsp; · &nbsp;PURA PASIÓN AZUL</div>
     </div>
   </section>
 
-  <footer>UNIVERSIDAD DE CHILE&nbsp; · &nbsp;PASIÓN AZUL</footer>
+  <footer>UNIVERSIDAD DE CHILE</footer>
 </main>
 <script>
 try {
