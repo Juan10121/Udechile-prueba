@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#07152f"><title>¿Qué jugaremos? | U-QUIZ</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--navy:#061329;--blue:#123d82;--red:#ed123c;--white:#f7f9ff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--navy);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;min-height:100svh;overflow-x:hidden;background:#07152f}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url('./assets/fondo-hinchada-modos.webp') center 48%/cover no-repeat;opacity:.96;filter:saturate(1.08) contrast(1.02)}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,9,22,.08) 0%,rgba(3,9,22,.04) 48%,rgba(3,9,22,.18) 100%)}
+.shell{position:relative;z-index:1;width:min(1180px,calc(100% - 44px));margin:0 auto;padding:22px 0 34px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px}
+.back{display:inline-flex;align-items:center;gap:9px;padding:8px 0;border:0;background:transparent;color:#fff;text-decoration:none;font-size:13px;letter-spacing:.08em;font-weight:900;text-shadow:0 2px 9px #000;transition:color .2s,transform .2s}.back:hover{color:#ff4165;transform:translateX(-3px)}.back .arrow{font-size:25px;line-height:1}
+.crest-wrap{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#174b9a,#061a43);border:1px solid rgba(255,255,255,.38);box-shadow:0 5px 18px #0008}.crest-wrap img{width:43px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}
+.intro{text-align:center;margin:clamp(35px,7vh,76px) 0 34px}.intro h1{margin:0;font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(43px,6.5vw,76px);line-height:.98;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 7px 22px #000c}.intro h1 span{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:min(100%,970px);margin:0 auto}
+.card{position:relative;isolation:isolate;min-height:245px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;border:1px solid rgba(196,216,255,.55);border-radius:15px;background:rgba(5,18,42,.31);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);color:#fff;text-decoration:none;box-shadow:0 14px 35px rgba(0,0,0,.28);transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.card:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,rgba(16,51,104,.12),rgba(5,15,34,.06) 58%,rgba(197,16,54,.07));pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:#ff4165;background:rgba(5,18,42,.42);box-shadow:0 20px 42px rgba(0,0,0,.36),0 0 22px rgba(227,24,69,.18)}
+.card-art{width:min(68%,220px);height:145px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 18px rgba(0,0,0,.42));transition:transform .22s}.card:hover .card-art{transform:scale(1.045)}.card-art svg{width:100%;height:100%;overflow:visible}
+.shirt-art img{width:100%;height:100%;object-fit:contain;object-position:center;}
+.result-art{gap:12px}.result-art img{width:65px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}.result-art .vs{font-size:24px;font-weight:1000;font-style:italic;color:#fff;text-shadow:0 3px 10px #000}.result-art .unknown{width:62px;height:76px;border:3px solid #fff;border-radius:10px;background:linear-gradient(145deg,#ed123c,#8e0d32);display:grid;place-items:center;font-family:Impact,sans-serif;font-size:58px;line-height:1;color:#fff;box-shadow:0 4px 14px #0008}
+.card h2{position:relative;z-index:1;margin:0;text-align:center;font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(25px,3vw,36px);line-height:1;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 3px 12px #000;max-width:100%}
+.disabled{cursor:not-allowed;opacity:.72}.disabled:hover{transform:none;border-color:rgba(196,216,255,.55);background:rgba(5,18,42,.31);box-shadow:0 14px 35px rgba(0,0,0,.28)}.disabled .card-art{filter:grayscale(.35) drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+@media(max-width:680px){.shell{width:min(100% - 28px,520px);padding:14px 0 22px}.crest-wrap{width:49px;height:49px}.crest-wrap img{width:36px;height:41px}.intro{margin:38px 0 24px}.grid{gap:12px}.card{min-height:205px;padding:15px;border-radius:12px;gap:10px}.card-art{width:min(75%,160px);height:112px}.result-art img{width:49px;height:65px}.result-art .unknown{width:48px;height:62px;font-size:46px}.result-art .vs{font-size:19px}.card h2{font-size:clamp(19px,5vw,27px)}}
+@media(max-width:390px){.grid{gap:9px}.card{min-height:185px;padding:12px}.card-art{height:96px}.card h2{font-size:18px}.intro h1{font-size:39px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style></head>
+<body><main class="shell">
+<header class="top"><a class="back" href="index.html" aria-label="Volver a portada"><span class="arrow">←</span><span>VOLVER</span></a><div class="crest-wrap" aria-label="Universidad de Chile"><img src="assets/chuncho-solo.png" alt="Chuncho de Universidad de Chile"></div></header>
+<section class="intro"><h1>¿QUÉ <span>JUGAREMOS?</span></h1></section>
+<section class="grid" aria-label="Modos de juego">
+<a class="card" href="camisetas.html" aria-label="Jugar Adivina la camiseta"><div class="card-art shirt-art"><img id="shirt-preview" src="Camisetas/20 l.png" alt="Camiseta histórica de Universidad de Chile"></div><h2>ADIVINA LA CAMISETA</h2></a>
+<a class="card" href="configuracion.html" aria-label="Jugar Adivina el resultado"><div class="card-art result-art"><img src="assets/chuncho-solo.png" alt="Universidad de Chile"><span class="vs">VS</span><span class="unknown">?</span></div><h2>ADIVINA EL RESULTADO</h2></a>
+<a class="card" href="racha.html" aria-label="Jugar Racha Total"><div class="card-art"><svg viewBox="0 0 180 140" role="img" aria-label="Llama roja y azul"><defs><linearGradient id="fire" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ed123c"/><stop offset=".55" stop-color="#ff7844"/><stop offset="1" stop-color="#ffd36a"/></linearGradient></defs><path d="M91 8C99 35 132 42 130 79c-1 29-18 49-42 49S43 110 47 82c2-17 14-28 18-46 12 8 17 19 17 29 12-17 12-36 9-57Z" fill="url(#fire)" stroke="#fff0d7" stroke-width="3"/><path d="M91 65c4 14 20 19 17 37-2 13-10 20-20 20-12 0-20-10-18-22 1-8 7-13 10-20 5 4 8 9 8 14 5-9 5-18 3-29Z" fill="#123d82"/></svg></div><h2>RACHA TOTAL</h2></a>
+<div class="card disabled" aria-disabled="true"><div class="card-art"><svg viewBox="0 0 180 140" role="img" aria-label="Silueta de jugador de fútbol"><circle cx="90" cy="32" r="22" fill="#d9e5f8"/><path d="M54 119c2-35 14-53 36-53s34 18 36 53Z" fill="#123d82" stroke="#f7f9ff" stroke-width="4"/><path d="m70 75 20 17 20-17" fill="none" stroke="#ed123c" stroke-width="8"/><path d="M90 92v27" stroke="#fff" stroke-width="5"/><circle cx="90" cy="119" r="8" fill="#ed123c"/></svg></div><h2>ADIVINA AL JUGADOR</h2></div>
+</section></main>
+<script>
+// La vista previa usa exclusivamente camisetas reales del archivo 2020-2026; no se generan diseños.
+const camisetasReales=['20 l.png','20 v.png','21 l.png','21 v.png','22 l.png','22 v.png','22 t.png','23 l.png','23 v.png','24 l.png','24 v.png','24 t.png','25 l.png','25 v.png','25 t.png','26 l.png','26 t.png'];
+const camisetaElegida=camisetasReales[Math.floor(Math.random()*camisetasReales.length)];
+document.getElementById('shirt-preview').src='Camisetas/'+encodeURIComponent(camisetaElegida);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}
+</script></body></html>

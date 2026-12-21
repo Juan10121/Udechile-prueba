@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>U-QUIZ | Adivina la camiseta</title>
+<style>
+:root{--blue:#123d82;--red:#ed123c;--navy:#07152f;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Arial,Helvetica,sans-serif;background:#06142e url("assets/fondo-camisetas.webp") center center/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,13,34,.24),rgba(3,13,34,.38));}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 36px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff30;padding-bottom:15px}
+.brand{font-weight:1000;letter-spacing:2px;font-size:24px}.brand span{color:#ff344b}
+.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800}
+h1{font-size:clamp(28px,5vw,45px);margin:25px 0 5px;text-transform:uppercase}
+.sub{margin:0;color:#c7d7f8}
+.stats{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.stat{background:rgba(5,20,48,.58);backdrop-filter:blur(7px);border:1px solid #ffffff35;border-radius:12px;padding:9px 14px;min-width:100px}
+.stat small{display:block;color:#b9c9e8;font-size:10px;letter-spacing:1px;text-transform:uppercase}.stat strong{font-size:21px}
+.scoring{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:-7px 0 18px;padding:11px 14px;border:1px solid #ffffff35;border-radius:12px;background:rgba(5,20,48,.55);backdrop-filter:blur(7px);font-size:12px;color:#eaf0ff}.scoring strong{color:#fff}.scoring .gain{color:#72e6ad;font-weight:900}.scoring .loss{color:#ff8997;font-weight:900}.rewards{color:#c6d6f5;border-left:1px solid #ffffff35;padding-left:14px}.rewards b{color:#fff}.game{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1fr);gap:20px;align-items:stretch}
+.shirt-panel,.answer-panel{border:1px solid #ffffff38;background:linear-gradient(145deg,rgba(10,34,76,.62),rgba(4,15,38,.72));backdrop-filter:blur(8px);border-radius:18px;box-shadow:0 18px 55px #0006;min-height:490px}
+.shirt-panel{display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.shirt-panel:before{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:#2c65bd55;filter:blur(45px)}
+.shirt-panel img{position:relative;max-width:100%;width:auto;height:445px;max-height:65vh;object-fit:contain;filter:drop-shadow(0 18px 18px #0005)}
+.answer-panel{padding:26px;display:flex;flex-direction:column;justify-content:center}
+.kicker{color:#ff6676;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.question{font-size:24px;font-weight:900;line-height:1.15;margin:10px 0 20px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.choice{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:12px;padding:17px 10px;font-size:22px;font-weight:900;cursor:pointer}
+.choice:hover{background:#ffffff26;border-color:#ff5365}
+.choice:disabled{cursor:default;opacity:.9}.choice.correct{background:#147d50;border-color:#53e2a4}.choice.wrong{background:#9f2638;border-color:#ff8997}
+.feedback{min-height:54px;margin:16px 0 10px;color:#e6edff;line-height:1.4}
+.next{border:0;border-radius:11px;background:linear-gradient(90deg,#e52642,#b90e36);color:white;font-weight:900;font-size:14px;letter-spacing:.7px;padding:16px;cursor:pointer}
+.next:disabled{opacity:.35;cursor:not-allowed}
+.hint{border:1px solid #ffffff55;border-radius:10px;background:rgba(255,255,255,.13);color:#fff;font-weight:900;font-size:13px;padding:13px 15px;margin-top:12px;cursor:pointer}.hint:hover{background:rgba(255,255,255,.22)}.hint:disabled{opacity:.4;cursor:not-allowed}
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:#aebfe0;font-size:12px;gap:10px;flex-wrap:wrap}
+.progress{height:5px;background:#ffffff20;border-radius:10px;margin-top:18px;overflow:hidden}.bar{height:100%;width:0;background:#ff334d;transition:width .25s}
+@media(max-width:760px){.game{grid-template-columns:1fr}.shirt-panel{min-height:370px}.shirt-panel img{height:340px;max-height:48vh}.answer-panel{min-height:360px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand">U<span>-</span>QUIZ</div><a class="back" href="index.html">← VOLVER AL INICIO</a></header>
+<h1>Adivina la camiseta</h1><p class="sub">¿De qué temporada es esta camiseta de la U?</p>
+<div class="stats">
+ <div class="stat"><small>Puntos</small><strong id="score">0</strong></div>
+ <div class="stat"><small>Acertadas</small><strong id="hits">0</strong></div>
+ <div class="stat"><small>Erradas</small><strong id="misses">0</strong></div>
+ <div class="stat"><small>Preguntas</small><strong id="count">0</strong></div>
+</div>
+<div class="scoring" aria-label="Método de puntuación">
+ <span><strong>PUNTUACIÓN:</strong></span>
+ <span class="gain">✓ Acierto sin pista: +10 pts</span>
+ <span class="gain">💡 Acierto con pista: +5 pts</span>
+ <span class="loss">✕ Error: 0 pts</span>
+ <span class="rewards"><strong>RECOMPENSAS:</strong> Bronce 55 · Plata 220 · Oro 429 · Diamante 495 · <b>Chuncho 500</b></span>
+</div>
+<div class="game" id="game">
+ <section class="shirt-panel"><img id="shirt" alt="Camiseta de Universidad de Chile"></section>
+ <section class="answer-panel">
+  <div class="kicker">Desafío histórico</div><div class="question">Selecciona el año correcto</div>
+  <div class="choices" id="choices"></div>
+  <button class="hint" id="hint" type="button">💡 Usar pista · reducir a 4 años</button>
+  <div class="feedback" id="feedback">Observa el diseño, el fabricante y el patrocinador. ¡Vamos!</div>
+  <button class="next" id="next" disabled>SIGUIENTE CAMISETA →</button>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+</section></div>
+<div class="footer"><span id="remaining"></span><span>Local · Visitante · Tercera · Solo camisetas de cancha</span></div>
+</div>
+<section id="results" class="answer-panel" hidden style="margin-top:22px;min-height:0;text-align:center">
+ <div class="kicker">Desafío completado</div><h2 id="rewardTitle" style="font-size:32px;margin:10px 0"></h2>
+ <p id="rewardText" class="sub"></p><div id="finalStats" style="font-size:18px;line-height:1.9;margin:14px 0"></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="next" id="replay">VOLVER A JUGAR ↻</button><a class="back" href="modos.html">ELEGIR OTRO JUEGO</a></div>
+</section>
+<script>
+const kits=[{"year": "2000", "kind": "Local", "src": "Camisetas/00 l.png"}, {"year": "2000", "kind": "Visitante", "src": "Camisetas/00 v.png"}, {"year": "2002", "kind": "Local", "src": "Camisetas/02 l.png"}, {"year": "2002", "kind": "Visitante", "src": "Camisetas/02 v.png"}, {"year": "2003", "kind": "Local", "src": "Camisetas/03 l.png"}, {"year": "2003", "kind": "Visitante", "src": "Camisetas/03 v.png"}, {"year": "2004", "kind": "Local", "src": "Camisetas/04 l.png"}, {"year": "2004", "kind": "Visitante", "src": "Camisetas/04 v.png"}, {"year": "2005", "kind": "Local", "src": "Camisetas/05 l.png"}, {"year": "2005", "kind": "Visitante", "src": "Camisetas/05 v.png"}, {"year": "2006", "kind": "Local", "src": "Camisetas/06 l.png"}, {"year": "2006", "kind": "Visitante", "src": "Camisetas/06 v.png"}, {"year": "2007", "kind": "Local", "src": "Camisetas/07 l.png"}, {"year": "2007", "kind": "Visitante", "src": "Camisetas/07 v.png"}, {"year": "2008", "kind": "Local", "src": "Camisetas/08 l.png"}, {"year": "2008", "kind": "Visitante", "src": "Camisetas/08 v.png"}, {"year": "2009", "kind": "Local", "src": "Camisetas/09 l.png"}, {"year": "2009", "kind": "Visitante", "src": "Camisetas/09 v.png"}, {"year": "2010", "kind": "Local", "src": "Camisetas/10 l.png"}, {"year": "2010", "kind": "Visitante", "src": "Camisetas/10 v.png"}, {"year": "2011", "kind": "Local", "src": "Camisetas/11 l.png"}, {"year": "2011", "kind": "Visitante", "src": "Camisetas/11 v.png"}, {"year": "2012", "kind": "Local", "src": "Camisetas/12 l.png"}, {"year": "2012", "kind": "Visitante", "src": "Camisetas/12 v.png"}, {"year": "2013", "kind": "Local", "src": "Camisetas/13 l.png"}, {"year": "2013", "kind": "Visitante", "src": "Camisetas/13 v.png"}, {"year": "2014", "kind": "Local", "src": "Camisetas/14 l.png"}, {"year": "2014", "kind": "Visitante", "src": "Camisetas/14 v.png"}, {"year": "2015", "kind": "Local", "src": "Camisetas/15 l.png"}, {"year": "2015", "kind": "Visitante", "src": "Camisetas/15 v.png"}, {"year": "2016", "kind": "Local", "src": "Camisetas/16 l.png"}, {"year": "2016", "kind": "Visitante", "src": "Camisetas/16 v.png"}, {"year": "2017", "kind": "Local", "src": "Camisetas/17 l.png"}, {"year": "2017", "kind": "Visitante", "src": "Camisetas/17 v.png"}, {"year": "2018", "kind": "Local", "src": "Camisetas/18 l.png"}, {"year": "2018", "kind": "Visitante", "src": "Camisetas/18 v.png"}, {"year": "2019", "kind": "Local", "src": "Camisetas/19 l.png"}, {"year": "2019", "kind": "Visitante", "src": "Camisetas/19 v.png"}, {"year": "2020", "kind": "Local", "src": "Camisetas/20 l.png"}, {"year": "2020", "kind": "Visitante", "src": "Camisetas/20 v.png"}, {"year": "2021", "kind": "Local", "src": "Camisetas/21 l.png"}, {"year": "2021", "kind": "Visitante", "src": "Camisetas/21 v.png"}, {"year": "2022", "kind": "Local", "src": "Camisetas/22 l.png"}, {"year": "2022", "kind": "Tercera", "src": "Camisetas/22 t.png"}, {"year": "2022", "kind": "Visitante", "src": "Camisetas/22 v.png"}, {"year": "2023", "kind": "Local", "src": "Camisetas/23 l.png"}, {"year": "2023", "kind": "Visitante", "src": "Camisetas/23 v.png"}, {"year": "2024", "kind": "Local", "src": "Camisetas/24 l.png"}, {"year": "2024", "kind": "Tercera", "src": "Camisetas/24 t.png"}, {"year": "2024", "kind": "Visitante", "src": "Camisetas/24 v.png"}, {"year": "2025", "kind": "Local", "src": "Camisetas/25 l.png"}, {"year": "2025", "kind": "Tercera", "src": "Camisetas/25 t.png"}, {"year": "2025", "kind": "Visitante", "src": "Camisetas/25 v.png"}, {"year": "2026", "kind": "Local", "src": "Camisetas/26 l.png"}, {"year": "2026", "kind": "Tercera", "src": "Camisetas/26 t.png"}];
+let deck=[],current=null,score=0,hits=0,misses=0,question=0,answered=false,hintUsed=false,options=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){const copy=[...a];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+function refill(){deck=shuffle(kits);}
+function buildEightYears(target){
+  const minStart=Math.max(2000,Number(target)-7);
+  const maxStart=Math.min(Number(target),2019);
+  const start=minStart+Math.floor(Math.random()*(maxStart-minStart+1));
+  return Array.from({length:8},(_,i)=>String(start+i));
+}
+function renderChoices(years){
+  $('choices').innerHTML='';options=years;
+  years.forEach(year=>{
+    const b=document.createElement('button');b.className='choice';b.textContent=year;
+    b.onclick=()=>answer(year,b);$('choices').appendChild(b);
+  });
+}
+function nextQuestion(){
+ if(!deck.length){showResults();return;}
+ current=deck.pop();question++;answered=false;hintUsed=false;
+ $('shirt').src=encodeURI(current.src);$('count').textContent=question;$('remaining').textContent=`Quedan ${deck.length+1} camisetas por responder`; 
+ $('feedback').textContent='Observa el diseño, el fabricante y el patrocinador.';
+ $('next').disabled=true;$('hint').disabled=false;$('hint').textContent='💡 Usar pista · reducir a 4 años';
+ renderChoices(shuffle(buildEightYears(current.year)));
+ $('bar').style.width=`${((question-1)/kits.length)*100}%`;
+}
+function useHint(){
+ if(answered||hintUsed)return;
+ hintUsed=true;const correct=String(current.year);
+ const wrong=options.filter(y=>y!==correct);
+ const ranked=shuffle(wrong).sort((a,b)=>Math.abs(Number(b)-Number(correct))-Math.abs(Number(a)-Number(correct)));
+ const removeFar=ranked.slice(0,2);
+ const remainingWrong=wrong.filter(y=>!removeFar.includes(y));
+ const removeRandom=shuffle(remainingWrong).slice(0,2);
+ const removed=new Set([...removeFar,...removeRandom]);
+ renderChoices(shuffle(options.filter(y=>!removed.has(y))));
+ $('hint').disabled=true;$('hint').textContent='PISTA UTILIZADA · +5 PUNTOS SI ACERTAS';
+ $('feedback').textContent='Pista activada: se eliminaron cuatro años. ¡Elige entre los cuatro restantes!';
+}
+function answer(year,button){
+ if(answered)return;answered=true;
+ const buttons=[...document.querySelectorAll('.choice')];buttons.forEach(b=>b.disabled=true);
+ const correct=String(year)===String(current.year);
+ if(correct){
+   const earned=hintUsed?5:10;score+=earned;hits++;button.classList.add('correct');
+   $('feedback').textContent=`¡Correcto! ${current.year} · Camiseta ${current.kind}. +${earned} puntos.`;
+ }else{
+   misses++;$('misses').textContent=misses;
+   button.classList.add('wrong');
+   buttons.find(b=>b.textContent===String(current.year))?.classList.add('correct');
+   $('feedback').textContent=`No era ese año. La respuesta correcta es ${current.year} · ${current.kind}.`;
+ }
+ $('score').textContent=score;$('hits').textContent=hits;$('next').disabled=false;$('hint').disabled=true;
+}
+function showResults(){
+ $('game').hidden=true;$('results').hidden=false;
+ const reward=score>=500?'🏆 CHUNCHO':score>=495?'💎 DIAMANTE':score>=429?'🥇 ORO':score>=220?'🥈 PLATA':score>=55?'🥉 BRONCE':'SIN RECOMPENSA';
+ $('rewardTitle').textContent=reward;
+ $('rewardText').textContent=`Terminaste las ${kits.length} camisetas. Tu máximo posible era ${kits.length*10} puntos.`;
+ $('finalStats').innerHTML=`<strong>${score} puntos</strong><br>Acertadas: ${hits}<br>Erradas: ${misses}<br>Total de preguntas: ${question}`;
+ $('bar').style.width='100%';
+}
+$('hint').addEventListener('click',useHint);$('next').addEventListener('click',nextQuestion);
+$('replay').addEventListener('click',()=>{deck=shuffle(kits);current=null;score=0;hits=0;misses=0;question=0;answered=false;hintUsed=false;$('score').textContent='0';$('hits').textContent='0';$('misses').textContent='0';$('count').textContent='0';$('results').hidden=true;document.querySelector('.game').hidden=false;nextQuestion();});
+deck=shuffle(kits);nextQuestion();
+</script></body></html>
