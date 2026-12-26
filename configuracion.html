@@ -570,7 +570,7 @@
         </div>
 
         <div class="opciones-temporada" id="opcionesTemporadas">
-          <button class="temporada" type="button" data-temporada="2017 Clausura">2017</button>
+          <button class="temporada" type="button" data-temporada="2017">2017</button>
           <button class="temporada" type="button" data-temporada="2018">2018</button>
           <button class="temporada" type="button" data-temporada="2019">2019</button>
           <button class="temporada" type="button" data-temporada="2020">2020</button>
@@ -679,29 +679,124 @@
     const modalTorneos = document.getElementById("modalTorneos");
     const listaTorneosAnio = document.getElementById("listaTorneosAnio");
     const seleccionesPorAnio = {};
+    const seleccionesTemporadasPorAnio = {};
     let anioModalActual = null;
     let temporadasModoTorneo = false;
-    const temporadasDeAnio = anio => anio === "2017" ? ["2017 Clausura", "2017 Transición"] : [anio];
+
+    const normalizarTexto = valor => String(valor || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+    // Construye la lista desde los partidos reales. Un torneo se identifica
+    // por temporada + competencia para no fusionar Clausura y Transición 2017.
     const torneosPorAnio = {};
-    partidos.forEach(p => { const anio = String(p.temporada || "").slice(0,4); if (!/^20\d{2}$/.test(anio)) return; (torneosPorAnio[anio] ||= new Set()).add(p.competencia); });
+    partidos.forEach(partido => {
+      const temporada = String(partido.temporada || "").trim();
+      const competencia = String(partido.competencia || "").trim();
+      if (!temporada || !competencia) return;
+
+      const anio = temporada === "2016/17" ? "2017" : temporada.match(/^20\d{2}/)?.[0];
+      if (!anio) return;
+
+      (torneosPorAnio[anio] ||= []);
+      const clave = `${temporada}||${competencia}`;
+      if (!torneosPorAnio[anio].some(item => item.clave === clave)) {
+        let etiqueta = `${competencia} — ${temporada}`;
+        if (anio === "2017") {
+          if (normalizarTexto(temporada).includes("clausura")) etiqueta = "Clausura 2017 — Campeonato Nacional";
+          else if (normalizarTexto(temporada).includes("transicion")) etiqueta = "Transición 2017 — Campeonato Nacional";
+          else if (temporada === "2016/17" || normalizarTexto(competencia).includes("copa chile")) etiqueta = "Copa Chile 2017";
+        }
+        torneosPorAnio[anio].push({ clave, temporada, competencia, etiqueta });
+      }
+    });
+
+    // Respaldo para 2017: conserva las tres competiciones aunque un registro
+    // tenga una etiqueta de temporada escrita de forma distinta en PARTIDOS.JS.
+    const torneos2017 = torneosPorAnio["2017"] || [];
+    const respaldo2017 = [
+      { clave: "2017-clausura", temporada: "2017 Clausura", competencia: "Campeonato Nacional", etiqueta: "Clausura 2017 — Campeonato Nacional" },
+      { clave: "2017-copa-chile", temporada: "2016/17", competencia: "Copa Chile", etiqueta: "Copa Chile 2017" },
+      { clave: "2017-transicion", temporada: "2017 Transición", competencia: "Campeonato Nacional", etiqueta: "Transición 2017 — Campeonato Nacional" }
+    ];
+    ["Clausura", "Transición", "Copa Chile"].forEach(nombre => {
+      const existe = torneos2017.some(item => item.etiqueta.toLowerCase().includes(nombre.toLowerCase()));
+      if (!existe) {
+        const respaldo = respaldo2017.find(item => item.etiqueta.toLowerCase().includes(nombre.toLowerCase()));
+        torneos2017.push(respaldo);
+      }
+    });
+    torneosPorAnio["2017"] = torneos2017;
+
     botonesTemporada.forEach(boton => boton.addEventListener("click", () => {
-      const anio = boton.dataset.temporada.slice(0,4);
-      if (temporadasModoTorneo) {
-        anioModalActual = anio; document.getElementById("tituloTorneos").textContent = `TORNEOS ${anio}`;
-        listaTorneosAnio.replaceChildren();
-        const opciones = [...(torneosPorAnio[anio] || [])].sort((a,b)=>a.localeCompare(b,"es"));
-        opciones.forEach(torneo => { const label=document.createElement("label"); label.className="torneo-anio-opcion"; const cb=document.createElement("input"); cb.type="checkbox"; cb.value=torneo; cb.checked=(seleccionesPorAnio[anio] || opciones).includes(torneo); label.append(cb,document.createTextNode(torneo)); listaTorneosAnio.append(label); });
-        modalTorneos.hidden=false;
-      } else { temporadasDeAnio(anio).forEach(t => { const target=botonesTemporada.find(b=>b.dataset.temporada===t); if(target) target.classList.toggle("activa"); }); }
+      const anio = String(boton.dataset.temporada || "").slice(0, 4);
+      if (!temporadasModoTorneo) {
+        boton.classList.toggle("activa");
+        return;
+      }
+
+      anioModalActual = anio;
+      document.getElementById("tituloTorneos").textContent = `TORNEOS ${anio}`;
+      listaTorneosAnio.replaceChildren();
+
+      const opciones = torneosPorAnio[anio] || [];
+      const seleccionadas = seleccionesTemporadasPorAnio[anio] || opciones.map(item => item.clave);
+
+      if (!opciones.length) {
+        const aviso = document.createElement("p");
+        aviso.className = "grupo-descripcion";
+        aviso.textContent = `No se encontraron torneos para ${anio} en Datos/PARTIDOS.JS.`;
+        listaTorneosAnio.append(aviso);
+      } else {
+        opciones.forEach(item => {
+          const label = document.createElement("label");
+          label.className = "torneo-anio-opcion";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = item.clave;
+          cb.checked = seleccionadas.includes(item.clave);
+
+          const detalle = document.createElement("span");
+          detalle.textContent = item.etiqueta;
+
+          label.append(cb, detalle);
+          listaTorneosAnio.append(label);
+        });
+      }
+      modalTorneos.hidden = false;
     }));
-    document.getElementById("incluirTodosAnios").addEventListener("click",()=>{
-      const activar=!botonesTemporada.every(b=>b.classList.contains("activa"));
-      botonesTemporada.forEach(b=>b.classList.toggle("activa",activar));
-      if(activar && temporadasModoTorneo){ Object.keys(torneosPorAnio).forEach(anio=>{seleccionesPorAnio[anio]=[...(torneosPorAnio[anio]||[])];}); }
+    document.getElementById("incluirTodosAnios").addEventListener("click", () => {
+      const activar = !botonesTemporada.every(b => b.classList.contains("activa"));
+      botonesTemporada.forEach(b => b.classList.toggle("activa", activar));
+      if (temporadasModoTorneo && activar) {
+        Object.keys(torneosPorAnio).forEach(anio => {
+          const opciones = torneosPorAnio[anio] || [];
+          seleccionesTemporadasPorAnio[anio] = opciones.map(item => item.clave);
+          seleccionesPorAnio[anio] = [...new Set(opciones.map(item => item.competencia))];
+        });
+      } else if (!activar) {
+        Object.keys(seleccionesTemporadasPorAnio).forEach(anio => delete seleccionesTemporadasPorAnio[anio]);
+        Object.keys(seleccionesPorAnio).forEach(anio => delete seleccionesPorAnio[anio]);
+      }
+      guardarConfiguracion();
     });
     modoPorTorneo.addEventListener("click",()=>{ temporadasModoTorneo=!temporadasModoTorneo; modoPorTorneo.classList.toggle("activa",temporadasModoTorneo); modoPorTorneo.textContent=temporadasModoTorneo?"Modo por torneo activado":"Seleccionar por torneo"; });
     document.getElementById("cerrarTorneos").addEventListener("click",()=>modalTorneos.hidden=true);
-    document.getElementById("guardarTorneosAnio").addEventListener("click",()=>{ const elegidos=[...listaTorneosAnio.querySelectorAll("input:checked")].map(cb=>cb.value); seleccionesPorAnio[anioModalActual]=elegidos; temporadasDeAnio(anioModalActual).forEach(t=>{const b=botonesTemporada.find(x=>x.dataset.temporada===t);if(b)b.classList.toggle("activa",elegidos.length>0)}); modalTorneos.hidden=true; });
+    document.getElementById("guardarTorneosAnio").addEventListener("click", () => {
+      const elegidos = [...listaTorneosAnio.querySelectorAll('input[type="checkbox"]:checked')].map(cb => cb.value);
+      const opciones = torneosPorAnio[anioModalActual] || [];
+      const items = opciones.filter(item => elegidos.includes(item.clave));
+
+      seleccionesTemporadasPorAnio[anioModalActual] = elegidos;
+      seleccionesPorAnio[anioModalActual] = [...new Set(items.map(item => item.competencia))];
+
+      const botonAnio = botonesTemporada.find(b => String(b.dataset.temporada).slice(0,4) === anioModalActual);
+      if (botonAnio) botonAnio.classList.toggle("activa", elegidos.length > 0);
+
+      modalTorneos.hidden = true;
+      guardarConfiguracion();
+    });
 
     const botonesCompetencia = [...document.querySelectorAll(".competencia")];
     const botonTodasCompetencias = document.getElementById("incluirCompetencias");
@@ -992,9 +1087,10 @@
     }
     function obtenerConfiguracionActual() {
       return {
-        temporadas: [...document.querySelectorAll("[data-temporada].activa")].flatMap(b => b.dataset.temporada === "2017 Clausura" ? ["2017 Clausura", "2017 Transición"] : [b.dataset.temporada]),
+        temporadas: [...document.querySelectorAll("[data-temporada].activa")].flatMap(b => b.dataset.temporada === "2017" ? ["2017 Clausura", "2017 Transición", "2016/17"] : [b.dataset.temporada]),
         competencias: [...document.querySelectorAll("[data-competencia].activa")].map(b => b.dataset.competencia),
         competenciasPorAnio: seleccionesPorAnio,
+        temporadasPorAnio: seleccionesTemporadasPorAnio,
         rivales: [...seleccionRivales],
         cantidad: document.querySelector(".cantidad-opcion.activa")?.dataset.cantidad || "todas"
       };
@@ -1011,6 +1107,8 @@
         });
       }
       if (guardada.competenciasPorAnio && typeof guardada.competenciasPorAnio === "object") Object.assign(seleccionesPorAnio, guardada.competenciasPorAnio);
+      if (guardada.temporadasPorAnio && typeof guardada.temporadasPorAnio === "object") Object.assign(seleccionesTemporadasPorAnio, guardada.temporadasPorAnio);
+      if (guardada.temporadasPorAnio && typeof guardada.temporadasPorAnio === "object") Object.assign(seleccionesTemporadasPorAnio, guardada.temporadasPorAnio);
       if (Array.isArray(guardada.competencias)) {
         document.querySelectorAll("[data-competencia]").forEach(b => {
           b.classList.toggle("activa", guardada.competencias.includes(b.dataset.competencia));
@@ -1066,7 +1164,13 @@
 
       const mensaje = document.getElementById("mensaje");
       const temporadasElegidas = [...document.querySelectorAll("[data-temporada].activa")]
-        .flatMap(boton => boton.dataset.temporada === "2017 Clausura" ? ["2017 Clausura", "2017 Transición"] : [boton.dataset.temporada])
+        .flatMap(boton => {
+          const anio = String(boton.dataset.temporada || "").slice(0,4);
+          if (temporadasModoTorneo && Array.isArray(seleccionesTemporadasPorAnio[anio])) {
+            return (torneosPorAnio[anio] || []).filter(item => seleccionesTemporadasPorAnio[anio].includes(item.clave)).map(item => item.temporada);
+          }
+          return anio === "2017" ? ["2017 Clausura", "2017 Transición", "2016/17"] : [boton.dataset.temporada];
+        })
         .filter(Boolean);
       const competenciasElegidas = [...document.querySelectorAll("[data-competencia].activa")]
         .map(boton => boton.dataset.competencia)
@@ -1095,6 +1199,7 @@
         temporadas: temporadasElegidas,
         competencias: competenciasElegidas.length ? competenciasElegidas : [...new Set(Object.values(seleccionesPorAnio).flat())],
         competenciasPorAnio: seleccionesPorAnio,
+        temporadasPorAnio: seleccionesTemporadasPorAnio,
         rivales: rivalesElegidos,
         cantidad: cantidadElegida
       };
