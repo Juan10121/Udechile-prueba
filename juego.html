@@ -163,8 +163,8 @@ h1 span { color: #da0000; }
 .resumen-stat span { color:#C8D8ED; font-size:12px; }
 .resumen-lista { list-style:none; padding:0; margin:20px 0; text-align:left; display:grid; gap:8px; }
 .resumen-lista li { padding:10px; border-radius:7px; background:rgba(2,27,71,.55); color:#fff; }
-.resumen-lista li.acertado { border-left:4px solid #38c979; }
-.resumen-lista li.fallado { border-left:4px solid #ff6477; }
+.resumen-lista li.acertado { border:1px solid #3d8ee8; border-left:5px solid #55a6ff; background:linear-gradient(120deg,rgba(11,54,112,.98),rgba(7,35,78,.96)); }
+.resumen-lista li.fallado { border:1px solid #ff4964; border-left:5px solid #ff294d; background:linear-gradient(120deg,rgba(126,10,39,.96),rgba(65,8,29,.96)); }
 .resumen-lista p { margin:5px 0 0; color:#C8D8ED; font-size:13px; }
 @media(max-width:600px) {
  .partido { padding: 16px 9px; }
@@ -321,6 +321,9 @@ main { max-width:1240px; padding:18px clamp(14px,4vw,48px) 36px; }
   .separador-marcador { font-size:20px; padding-bottom:10px; }
   .boton-terminar { width:88%; }
 }
+
+.resumen-lista li.acertado{background:linear-gradient(120deg,rgba(11,54,112,.98),rgba(7,35,78,.96));border:1px solid #3d8ee8;border-left:5px solid #55a6ff}
+.resumen-lista li.fallado{background:linear-gradient(120deg,rgba(126,10,39,.96),rgba(65,8,29,.96));border:1px solid #ff4964;border-left:5px solid #ff294d}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -477,9 +480,11 @@ function iniciar() {
             ? partido.visita
             : partido.local;
 
-        return temporadas.has(partido.temporada) &&
-            competencias.has(partido.competencia) &&
-            rivales.has(normalizarNombre(rival));
+        const anio = String(partido.temporada || "").slice(0, 4);
+        const porAnio = configuracion.competenciasPorAnio || {};
+        const seleccionAnual = Array.isArray(porAnio[anio]) && porAnio[anio].length > 0;
+        const competenciaValida = seleccionAnual ? porAnio[anio].includes(partido.competencia) : competencias.has(partido.competencia);
+        return temporadas.has(partido.temporada) && competenciaValida && rivales.has(normalizarNombre(rival));
     });
 
     for (let i = seleccionados.length - 1; i > 0; i--) {
@@ -664,7 +669,7 @@ function comprobarRespuesta() {
     }
     respondido = true;
     guardarEstadoError(partido, correcto);
-    resultados[indice] = { local: partido.local, visita: partido.visita, pronosticoLocal: Number(entradaLocal), pronosticoVisita: Number(entradaVisitante), golesLocal: Number(partido.golesLocal), golesVisita: Number(partido.golesVisita), correcto };
+    resultados[indice] = { partido, local: partido.local, visita: partido.visita, pronosticoLocal: Number(entradaLocal), pronosticoVisita: Number(entradaVisitante), golesLocal: Number(partido.golesLocal), golesVisita: Number(partido.golesVisita), correcto };
     document.getElementById("mensaje").textContent = correcto ? "¡CORRECTO! 🔵🔴" : `INCORRECTO. El resultado era ${partido.golesLocal}-${partido.golesVisita}.`;
     document.getElementById("mensaje").style.color = correcto ? "#8BE0A5" : "#FF8295";
     const goleadores = document.getElementById("goleadores");
@@ -731,11 +736,28 @@ function mostrarResumen() {
     resultados.forEach((resultado, i) => {
         const fila = document.createElement("li");
         fila.className = resultado.correcto ? "acertado" : "fallado";
+        const partido = resultado.partido || seleccionados[i] || {};
         const nombre = document.createElement("strong");
         nombre.textContent = `${i + 1}. ${resultado.local} vs ${resultado.visita}`;
-        const detalle = document.createElement("p");
-        detalle.textContent = `Tu pronóstico: ${resultado.pronosticoLocal}-${resultado.pronosticoVisita} · Resultado: ${resultado.golesLocal}-${resultado.golesVisita} · ${resultado.correcto ? "Acertado" : "Fallado"}`;
-        fila.append(nombre, detalle);
+        const meta = document.createElement("p");
+        const fecha = partido.fechaPartido ? new Date(`${partido.fechaPartido}T12:00:00`).toLocaleDateString("es-CL", {day:"2-digit", month:"long", year:"numeric"}) : "Fecha no disponible";
+        meta.textContent = `${fecha} · ${partido.competencia || "Torneo no disponible"} · ${partido.temporada || "Temporada no disponible"}`;
+        const escudosFila = document.createElement("div");
+        escudosFila.className = "resumen-enfrentamiento";
+        escudosFila.style.cssText = "display:flex;align-items:center;gap:10px;margin-top:9px;font-weight:800";
+        const localImg = document.createElement("img"); localImg.src = `escudos-clubes/${escudos[normalizarNombre(resultado.local)] || ""}`; localImg.alt = resultado.local; localImg.style.cssText = "width:34px;height:34px;object-fit:contain";
+        const visitaImg = document.createElement("img"); visitaImg.src = `escudos-clubes/${escudos[normalizarNombre(resultado.visita)] || ""}`; visitaImg.alt = resultado.visita; visitaImg.style.cssText = "width:34px;height:34px;object-fit:contain";
+        const vs = document.createElement("span"); vs.textContent = "LOCAL  ·  VS  ·  VISITANTE"; vs.style.fontSize = "10px";
+        escudosFila.append(localImg, vs, visitaImg);
+        const pronostico = document.createElement("p");
+        pronostico.textContent = `Tu pronóstico: ${resultado.pronosticoLocal}-${resultado.pronosticoVisita}`;
+        fila.append(nombre, meta, escudosFila, pronostico);
+        if (!resultado.correcto) { const real = document.createElement("p"); real.textContent = `Resultado oficial: ${resultado.golesLocal}-${resultado.golesVisita}`; fila.appendChild(real); }
+        const goleadores = document.createElement("p");
+        const listaGoles = partido.goleadoresU || [];
+        goleadores.textContent = listaGoles.length ? `Goleadores de la U: ${listaGoles.map(g => `${g.nombre}${g.minuto ? ` (${g.minuto}')` : ""}`).join(", ")}` : "Goleadores: sin registro disponible";
+        fila.appendChild(goleadores);
+        const estado = document.createElement("p"); estado.textContent = resultado.correcto ? "✓ ACERTADO" : "✕ INCORRECTO"; estado.style.cssText = "font-weight:900;letter-spacing:.06em;margin-top:8px"; fila.appendChild(estado);
         lista.appendChild(fila);
     });
     const volver = document.createElement("a");

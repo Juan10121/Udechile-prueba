@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v31-puntuacion-camisetas';
+const CACHE_NAME = 'u-quiz-app-v32-configuracion-torneos-resumen';
 
 const APP_FILES = [
   "./configuracion.html",

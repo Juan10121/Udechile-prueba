@@ -134,6 +134,8 @@ main{width:min(1350px,100%);margin:auto;padding:12px 24px 34px}
 .streak-caption{font-size:11px;color:#c8d7ec}
 #comprobar{margin-top:3px}
 .archive-panel{margin:15px 8px 0;padding:13px 19px 11px;border:1px solid rgba(117,164,229,.78);border-radius:13px;background:linear-gradient(100deg,rgba(7,26,58,.88),rgba(10,31,65,.9));box-shadow:inset 0 0 18px rgba(54,103,170,.12)}
+.archive-panel-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.archive-panel-link:hover,.archive-panel-link:focus-visible{border-color:#d7e8ff;background:linear-gradient(100deg,rgba(13,48,96,.96),rgba(10,31,65,.96));transform:translateY(-1px);outline:none}
 .archive-title{display:flex;align-items:center;gap:13px}
 .archive-title .book-icon{font-size:29px}
 .archive-title>div{flex:1}
@@ -168,8 +170,7 @@ main{width:min(1350px,100%);margin:auto;padding:12px 24px 34px}
 .streak-label strong{display:block;color:#fff;font-size:26px;line-height:1}
 .score-labels{margin-bottom:0}
 .inputs{margin:0}
-.archive-link-bottom{display:block;width:min(440px,calc(100% - 24px));margin:16px auto 0;padding:13px 18px;text-align:center;text-decoration:none;color:#fff;font-weight:900;font-size:13px;letter-spacing:.5px;border:1px solid #82aee9;border-radius:11px;background:linear-gradient(100deg,rgba(8,35,78,.95),rgba(10,25,53,.96));box-shadow:0 5px 18px rgba(0,0,0,.22);transition:background .2s,transform .2s}
-.archive-link-bottom:hover{background:#174a88;transform:translateY(-1px)}
+
 @media(max-width:850px){
  .score-area{gap:7px}
  .streak-flame{font-size:27px}
@@ -186,7 +187,7 @@ main{width:min(1350px,100%);margin:auto;padding:12px 24px 34px}
  .inputs{gap:3px}
  .inputs input{width:clamp(31px,8vw,43px);height:45px;font-size:19px;padding:5px 1px}
  .dash{font-size:16px}
- .archive-link-bottom{font-size:11px;padding:11px 10px}
+
 }
 /* Separación entre los equipos/marcador y el botón comprobar */
 #comprobar {
@@ -245,7 +246,7 @@ main{width:min(1350px,100%);margin:auto;padding:12px 24px 34px}
     <button class="secondary hidden" id="siguiente">SIGUIENTE PARTIDO</button>
     <button class="action hidden" id="reiniciar">VOLVER A EMPEZAR DESDE CERO</button>
 
-    <section class="archive-panel" aria-label="Progreso del Anuario">
+    <a class="archive-panel archive-panel-link" href="anuario.html" aria-label="Abrir Anuario y ver todos los aciertos guardados">
       <div class="archive-title">
         <span class="book-icon" aria-hidden="true">▤</span>
         <div><small>ANUARIO</small><em>Aciertos guardados</em></div>
@@ -253,7 +254,7 @@ main{width:min(1350px,100%);margin:auto;padding:12px 24px 34px}
       </div>
       <div class="archive-progress"><span id="archiveProgress"></span></div>
       <div class="archive-foot"><span>Progreso total</span><b id="archivePercent">0%</b></div>
-    </section>
+    </a>
   </section>
 
   <section class="card finish hidden" id="zonaFinal">
@@ -262,7 +263,6 @@ main{width:min(1350px,100%);margin:auto;padding:12px 24px 34px}
     <button class="action" id="nuevaVuelta">EMPEZAR OTRA VUELTA</button>
     <a class="secondary" href="anuario.html">VER MI ANUARIO</a>
   </section>
-  <a class="archive-link-bottom" href="anuario.html">📖 &nbsp; VER MI ANUARIO COMPLETO</a>
 </main>
 <script src="Datos/PARTIDOS.JS"></script>
 <script src="Datos/ESTADIOS_CONFIRMADOS.JS"></script>
