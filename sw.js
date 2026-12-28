@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v32-configuracion-torneos-resumen';
+const CACHE_NAME = 'u-quiz-app-v33-camisetas-10-opciones-pista5-puntos750';
 
 const APP_FILES = [
   "./configuracion.html",
@@ -130,7 +130,8 @@ const APP_FILES = [
   "./Camisetas/25 t.png",
   "./Camisetas/25 v.png",
   "./Camisetas/26 l.png",
-  "./Camisetas/26 t.png"
+  "./Camisetas/26 t.png",
+  "./Camisetas/26 v.png"
 ];
 
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting())); });
