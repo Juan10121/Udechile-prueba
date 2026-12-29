@@ -165,7 +165,8 @@ footer{margin-top:auto;padding-top:12px;text-align:center;color:#ffffffd9;font-s
       </div>
       <nav class="accesos-modo" aria-label="Accesos rápidos">
         <a href="anuario.html">▤ &nbsp;VER MI ANUARIO</a>
-        <a href="juego.html?modo=repaso">⟲ &nbsp;REPASAR ERRORES <span id="contadorErrores"></span></a>
+        <a href="repasar.html">⟲ &nbsp;REPASAR PARTIDOS <span id="contadorErrores"></span></a>
+        <a href="rendimiento.html">▥ &nbsp;ANÁLISIS DE RENDIMIENTO</a>
       </nav>
       <div class="detalle"><i></i> DESDE 1927&nbsp; · &nbsp;PURA PASIÓN AZUL</div>
     </div>
@@ -175,8 +176,9 @@ footer{margin-top:auto;padding-top:12px;text-align:center;color:#ffffffd9;font-s
 </main>
 <script>
 try {
-  const errores = JSON.parse(localStorage.getItem("erroresUQuiz") || "[]");
-  if (errores.length) document.getElementById("contadorErrores").textContent = `(${errores.length})`;
+  const historial = JSON.parse(localStorage.getItem("historialRespuestasUQuiz_v1") || "[]");
+  const errores = historial.filter(item => !item.correct).length;
+  if (errores) document.getElementById("contadorErrores").textContent = `(${errores})`;
 } catch (error) {}
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));

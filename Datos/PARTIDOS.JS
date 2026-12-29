@@ -785,7 +785,7 @@ window.PARTIDOS = [
 
     // COPA CHILE 2017
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Dieciseisavos - Ida",
         fechaPartido: "2017-07-16",
@@ -799,7 +799,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Dieciseisavos - Vuelta",
         fechaPartido: "2017-07-22",
@@ -813,7 +813,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Octavos - Ida",
         fechaPartido: "2017-08-30",
@@ -828,7 +828,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Octavos - Vuelta",
         fechaPartido: "2017-09-02",
@@ -841,7 +841,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Cuartos - Ida",
         fechaPartido: "2017-09-14",
@@ -854,7 +854,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Cuartos - Vuelta",
         fechaPartido: "2017-10-09",
@@ -868,7 +868,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Semifinal - Ida",
         fechaPartido: "2017-10-18",
@@ -882,7 +882,7 @@ window.PARTIDOS = [
         ]
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Semifinal - Vuelta",
         fechaPartido: "2017-10-25",
@@ -893,7 +893,7 @@ window.PARTIDOS = [
         goleadoresU: []
     },
     {
-        temporada: "2016/17",
+        temporada: "2017",
         competencia: "Copa Chile",
         fecha: "Final",
         fechaPartido: "2017-11-11",
@@ -908,7 +908,7 @@ window.PARTIDOS = [
 
     // COPA SUDAMERICANA 2017
     {
-        temporada: "",
+        temporada: "2017",
         competencia: "Copa Sudamericana",
         fecha: "Primera fase - Ida",
         fechaPartido: "2017-04-05",
@@ -919,7 +919,7 @@ window.PARTIDOS = [
         goleadoresU: []
     },
     {
-        temporada: "",
+        temporada: "2017",
         competencia: "Copa Sudamericana",
         fecha: "Primera fase - Vuelta",
         fechaPartido: "2017-05-10",

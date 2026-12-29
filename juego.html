@@ -432,7 +432,12 @@ function normalizarNombre(nombre) {
     let clave = String(nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
     if (clave.startsWith("deportes ")) clave = clave.slice("deportes ".length);
     if (clave === "u de chile" || clave === "udechile") return "universidad de chile";
-    if (clave === "union calera") return "union la calera";
+    // La configuración guarda San Luis con su nombre canónico completo,
+    // mientras que PARTIDOS.JS utiliza "San Luis". Unificamos ambos.
+    if (clave === "san luis") return "san luis de quillota";
+    if (clave === "union calera" || clave === "la calera") return "union la calera";
+    if (clave === "san antonio") return "san antonio unido";
+    if (clave === "san felipe") return "union san felipe";
     if (clave === "rangers de talca") return "rangers";
     return clave;
 }
@@ -448,6 +453,20 @@ function guardarEstadoError(partido, correcto) {
     const clave = clavePartido(partido);
     if (correcto) errores.delete(clave); else errores.add(clave);
     localStorage.setItem("erroresUQuiz", JSON.stringify([...errores]));
+}
+function guardarRespuestaHistorial(partido, correcto, pronosticoLocal, pronosticoVisita) {
+    const key = "historialRespuestasUQuiz_v1";
+    let historial = [];
+    try { historial = JSON.parse(localStorage.getItem(key) || "[]"); } catch (error) { historial = []; }
+    if (!Array.isArray(historial)) historial = [];
+    historial.push({
+        clave: clavePartido(partido), temporada: partido.temporada || "", competencia: partido.competencia || "",
+        fechaPartido: partido.fechaPartido || "", fecha: partido.fecha ?? "", local: partido.local || "", visita: partido.visita || "",
+        golesLocal: Number(partido.golesLocal), golesVisita: Number(partido.golesVisita), correcto: !!correcto,
+        pronosticoLocal: Number(pronosticoLocal), pronosticoVisita: Number(pronosticoVisita), respondidoEn: new Date().toISOString()
+    });
+    if (historial.length > 10000) historial = historial.slice(-10000);
+    localStorage.setItem(key, JSON.stringify(historial));
 }
 try { configuracion = JSON.parse(localStorage.getItem("configuracionUQuiz") || "{}"); } catch (error) { configuracion = {}; }
 function iniciar() {
@@ -487,10 +506,18 @@ function iniciar() {
         return temporadas.has(partido.temporada) && competenciaValida && rivales.has(normalizarNombre(rival));
     });
 
-    for (let i = seleccionados.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [seleccionados[i], seleccionados[j]] =
-            [seleccionados[j], seleccionados[i]];
+    if (configuracion.ordenCronologico === true) {
+        // Unifica todos los torneos seleccionados y respeta el día real de disputa.
+        seleccionados.sort((a, b) => {
+            const fechaA = String(a.fechaPartido || "9999-12-31");
+            const fechaB = String(b.fechaPartido || "9999-12-31");
+            return fechaA.localeCompare(fechaB);
+        });
+    } else {
+        for (let i = seleccionados.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [seleccionados[i], seleccionados[j]] = [seleccionados[j], seleccionados[i]];
+        }
     }
 
     if (configuracion.cantidad && configuracion.cantidad !== "todas") {
@@ -655,7 +682,7 @@ function comprobarRespuesta() {
         return;
     }
     const partido = seleccionados[indice];
-    const correcto = Number(entradaLocal) === partido.golesLocal && Number(entradaVisitante) === partido.golesVisita;
+    const correcto = Number(entradaLocal) === Number(partido.golesLocal) && Number(entradaVisitante) === Number(partido.golesVisita);
     const golesU = normalizarNombre(partido.local) === "universidad de chile" ? partido.golesLocal : partido.golesVisita;
     const datosGoleadoresDisponibles = listaGoleadoresDisponibles(partido, golesU);
     const nombresIngresados = [...document.querySelectorAll(".entrada-goleador")].map(input => input.value.trim()).filter(Boolean);
@@ -669,6 +696,7 @@ function comprobarRespuesta() {
     }
     respondido = true;
     guardarEstadoError(partido, correcto);
+    guardarRespuestaHistorial(partido, correcto, entradaLocal, entradaVisitante);
     resultados[indice] = { partido, local: partido.local, visita: partido.visita, pronosticoLocal: Number(entradaLocal), pronosticoVisita: Number(entradaVisitante), golesLocal: Number(partido.golesLocal), golesVisita: Number(partido.golesVisita), correcto };
     document.getElementById("mensaje").textContent = correcto ? "¡CORRECTO! 🔵🔴" : `INCORRECTO. El resultado era ${partido.golesLocal}-${partido.golesVisita}.`;
     document.getElementById("mensaje").style.color = correcto ? "#8BE0A5" : "#FF8295";

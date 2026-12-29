@@ -581,6 +581,10 @@
           <button class="temporada" type="button" data-temporada="2025">2025</button>
           <button class="temporada" type="button" data-temporada="2026">2026</button>
         </div>
+        <div class="orden-cronologico-wrap" id="ordenCronologicoWrap" hidden>
+          <button class="incluir-todas" id="ordenCronologico" type="button" aria-pressed="false">Orden cronológico</button>
+          <p class="grupo-descripcion">Al activarlo, los partidos de todos los torneos elegidos se mostrarán según el día real en que se jugaron.</p>
+        </div>
         <p class="grupo-descripcion" id="ayudaPorTorneo">Activa «Seleccionar por torneo» para elegir competencias distintas dentro de cada año.</p>
         <div id="modalTorneos" class="modal-torneos" hidden><div class="modal-torneos-panel"><button type="button" id="cerrarTorneos" class="cerrar-modal">✕</button><h3 id="tituloTorneos">Torneos por temporada</h3><p>Selecciona los torneos que quieres incluir en este año.</p><div id="listaTorneosAnio" class="lista-torneos-anio"></div><button type="button" id="guardarTorneosAnio" class="incluir-todas">Guardar selección</button></div></div>
       </section>
@@ -682,6 +686,9 @@
     const seleccionesTemporadasPorAnio = {};
     let anioModalActual = null;
     let temporadasModoTorneo = false;
+    let ordenCronologicoActivo = false;
+    const ordenCronologicoWrap = document.getElementById("ordenCronologicoWrap");
+    const botonOrdenCronologico = document.getElementById("ordenCronologico");
 
     const normalizarTexto = valor => String(valor || "")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -705,7 +712,7 @@
         if (anio === "2017") {
           if (normalizarTexto(temporada).includes("clausura")) etiqueta = "Clausura 2017 — Campeonato Nacional";
           else if (normalizarTexto(temporada).includes("transicion")) etiqueta = "Transición 2017 — Campeonato Nacional";
-          else if (temporada === "2016/17" || normalizarTexto(competencia).includes("copa chile")) etiqueta = "Copa Chile 2017";
+          else if (temporada === "2017" && normalizarTexto(competencia).includes("copa chile")) etiqueta = "Copa Chile 2017";
         }
         torneosPorAnio[anio].push({ clave, temporada, competencia, etiqueta });
       }
@@ -716,7 +723,7 @@
     const torneos2017 = torneosPorAnio["2017"] || [];
     const respaldo2017 = [
       { clave: "2017-clausura", temporada: "2017 Clausura", competencia: "Campeonato Nacional", etiqueta: "Clausura 2017 — Campeonato Nacional" },
-      { clave: "2017-copa-chile", temporada: "2016/17", competencia: "Copa Chile", etiqueta: "Copa Chile 2017" },
+      { clave: "2017-copa-chile", temporada: "2017", competencia: "Copa Chile", etiqueta: "Copa Chile 2017" },
       { clave: "2017-transicion", temporada: "2017 Transición", competencia: "Campeonato Nacional", etiqueta: "Transición 2017 — Campeonato Nacional" }
     ];
     ["Clausura", "Transición", "Copa Chile"].forEach(nombre => {
@@ -781,7 +788,20 @@
       }
       guardarConfiguracion();
     });
-    modoPorTorneo.addEventListener("click",()=>{ temporadasModoTorneo=!temporadasModoTorneo; modoPorTorneo.classList.toggle("activa",temporadasModoTorneo); modoPorTorneo.textContent=temporadasModoTorneo?"Modo por torneo activado":"Seleccionar por torneo"; });
+    modoPorTorneo.addEventListener("click",()=>{
+      temporadasModoTorneo=!temporadasModoTorneo;
+      modoPorTorneo.classList.toggle("activa",temporadasModoTorneo);
+      modoPorTorneo.textContent=temporadasModoTorneo?"Modo por torneo activado":"Seleccionar por torneo";
+      ordenCronologicoWrap.hidden=!temporadasModoTorneo;
+      if (!temporadasModoTorneo) { ordenCronologicoActivo=false; botonOrdenCronologico.classList.remove("activa"); botonOrdenCronologico.setAttribute("aria-pressed","false"); }
+      guardarConfiguracion();
+    });
+    botonOrdenCronologico.addEventListener("click",()=>{
+      ordenCronologicoActivo=!ordenCronologicoActivo;
+      botonOrdenCronologico.classList.toggle("activa",ordenCronologicoActivo);
+      botonOrdenCronologico.setAttribute("aria-pressed",String(ordenCronologicoActivo));
+      guardarConfiguracion();
+    });
     document.getElementById("cerrarTorneos").addEventListener("click",()=>modalTorneos.hidden=true);
     document.getElementById("guardarTorneosAnio").addEventListener("click", () => {
       const elegidos = [...listaTorneosAnio.querySelectorAll('input[type="checkbox"]:checked')].map(cb => cb.value);
@@ -834,6 +854,8 @@
         "temuco": "temuco",
         "deportes copiapo": "deportes copiapo",
         "copiapo": "deportes copiapo",
+        "deportes la serena": "la serena",
+        "la serena": "la serena",
         "u la calera": "union la calera",
         "union calera": "union la calera",
         "la calera": "union la calera",
@@ -859,7 +881,7 @@
     const clubesChilenos = new Set([
       "antofagasta", "audax italiano", "barnechea", "cobreloa", "cobresal",
       "colo colo", "colchagua", "chimbarongo", "deportes concepcion",
-      "coquimbo unido", "curico unido", "deportes copiapo", "deportes la serena",
+      "coquimbo unido", "curico unido", "deportes copiapo", "deportes la serena", "la serena",
       "deportes recoleta", "everton", "fernandez vial", "general velasquez",
       "huachipato", "iquique", "limache", "magallanes", "melipilla",
       "municipal puente alto", "nublense", "o higgins", "ohiggins",
@@ -1087,10 +1109,12 @@
     }
     function obtenerConfiguracionActual() {
       return {
-        temporadas: [...document.querySelectorAll("[data-temporada].activa")].flatMap(b => b.dataset.temporada === "2017" ? ["2017 Clausura", "2017 Transición", "2016/17"] : [b.dataset.temporada]),
+        temporadas: [...document.querySelectorAll("[data-temporada].activa")].flatMap(b => b.dataset.temporada === "2017" ? ["2017 Clausura", "2017 Transición", "2017"] : [b.dataset.temporada]),
         competencias: [...document.querySelectorAll("[data-competencia].activa")].map(b => b.dataset.competencia),
         competenciasPorAnio: seleccionesPorAnio,
         temporadasPorAnio: seleccionesTemporadasPorAnio,
+        modoPorTorneo: temporadasModoTorneo,
+        ordenCronologico: ordenCronologicoActivo,
         rivales: [...seleccionRivales],
         cantidad: document.querySelector(".cantidad-opcion.activa")?.dataset.cantidad || "todas"
       };
@@ -1108,7 +1132,8 @@
       }
       if (guardada.competenciasPorAnio && typeof guardada.competenciasPorAnio === "object") Object.assign(seleccionesPorAnio, guardada.competenciasPorAnio);
       if (guardada.temporadasPorAnio && typeof guardada.temporadasPorAnio === "object") Object.assign(seleccionesTemporadasPorAnio, guardada.temporadasPorAnio);
-      if (guardada.temporadasPorAnio && typeof guardada.temporadasPorAnio === "object") Object.assign(seleccionesTemporadasPorAnio, guardada.temporadasPorAnio);
+      if (guardada.modoPorTorneo) { temporadasModoTorneo=true; modoPorTorneo.classList.add("activa"); modoPorTorneo.textContent="Modo por torneo activado"; ordenCronologicoWrap.hidden=false; }
+      if (guardada.ordenCronologico) { ordenCronologicoActivo=true; botonOrdenCronologico.classList.add("activa"); botonOrdenCronologico.setAttribute("aria-pressed","true"); }
       if (Array.isArray(guardada.competencias)) {
         document.querySelectorAll("[data-competencia]").forEach(b => {
           b.classList.toggle("activa", guardada.competencias.includes(b.dataset.competencia));
@@ -1118,9 +1143,13 @@
         // Restaurar únicamente rivales que existen en la lista actual.
         // Las claves antiguas o duplicadas no deben inflar el contador.
         const clavesValidas = new Set(rivales.map(([clave]) => clave));
-        const clavesAntiguas = guardada.rivales.filter(clave => !clavesValidas.has(clave));
+        // Las versiones anteriores guardaban algunos rivales con alias distintos
+        // (por ejemplo, "union calera" o "concepcion"). Se convierten a la
+        // clave canónica para no dejarlos desmarcados al restaurar la configuración.
+        const clavesMigradas = guardada.rivales.map(clave => canonizarClub(clave));
+        const clavesAntiguas = guardada.rivales.filter((clave, indice) => !clavesValidas.has(clavesMigradas[indice]));
         seleccionRivales.clear();
-        guardada.rivales.forEach(clave => {
+        clavesMigradas.forEach(clave => {
           if (clavesValidas.has(clave)) seleccionRivales.add(clave);
         });
         document.querySelectorAll(".rival-opcion").forEach(item => {
@@ -1169,7 +1198,7 @@
           if (temporadasModoTorneo && Array.isArray(seleccionesTemporadasPorAnio[anio])) {
             return (torneosPorAnio[anio] || []).filter(item => seleccionesTemporadasPorAnio[anio].includes(item.clave)).map(item => item.temporada);
           }
-          return anio === "2017" ? ["2017 Clausura", "2017 Transición", "2016/17"] : [boton.dataset.temporada];
+          return anio === "2017" ? ["2017 Clausura", "2017 Transición", "2017"] : [boton.dataset.temporada];
         })
         .filter(Boolean);
       const competenciasElegidas = [...document.querySelectorAll("[data-competencia].activa")]
@@ -1200,6 +1229,8 @@
         competencias: competenciasElegidas.length ? competenciasElegidas : [...new Set(Object.values(seleccionesPorAnio).flat())],
         competenciasPorAnio: seleccionesPorAnio,
         temporadasPorAnio: seleccionesTemporadasPorAnio,
+        modoPorTorneo: temporadasModoTorneo,
+        ordenCronologico: ordenCronologicoActivo,
         rivales: rivalesElegidos,
         cantidad: cantidadElegida
       };
