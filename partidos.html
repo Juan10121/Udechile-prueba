@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07152f"><title>Partidos históricos | U-QUIZ</title>
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><link rel="stylesheet" href="./partidos.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><a class="back" href="modos.html"><span aria-hidden="true">←</span> VOLVER A MODOS</a><img class="crest" src="assets/chuncho-solo.png" alt="Universidad de Chile"></header>
+    <section class="hero"><p class="eyebrow">ARCHIVO HISTÓRICO · U-QUIZ</p><h1>PARTI<span>DOS</span></h1><p>Busca, compara y explora el historial azul con los partidos que están registrados.</p><div class="coverage" id="coverage"></div></section>
+    <section class="stats" id="stats" aria-label="Estadísticas del archivo"></section>
+    <nav class="tabs" aria-label="Modalidades de búsqueda"><button class="tab active" data-view="normal">Búsqueda normal</button><button class="tab" data-view="advanced">Búsqueda avanzada</button><button class="tab" data-view="combined">Búsqueda combinada</button><button class="tab" data-view="rivals">Historial por rival</button><button class="tab" data-view="timeline">Cronología</button></nav>
+
+    <section class="panel search-panel" id="search-panel">
+      <div class="panel-heading"><div><p class="eyebrow">EXPLORADOR</p><h2 id="mode-title">Búsqueda normal</h2></div><button class="button quiet" id="clear">Limpiar filtros</button></div>
+      <div class="filter-section" id="normal-fields">
+        <h3>Partidos</h3><div class="form-grid">
+          <label class="multi-label">Años<div class="multi-actions"><button type="button" class="text-button" data-select-all="season">Marcar todos</button><button type="button" class="text-button" data-clear="season">Quitar todos</button></div><input class="multi-search" data-search-options="season" type="search" placeholder="Buscar año"><div class="multi-options" id="season-options" role="group" aria-label="Años"></div><select id="season" multiple hidden aria-hidden="true"></select><small>Sin años marcados se muestran todos.</small></label>
+          <label class="multi-label">Competición<div class="multi-actions"><button type="button" class="text-button" data-select-all="competition">Marcar todas</button><button type="button" class="text-button" data-clear="competition">Quitar todas</button></div><input class="multi-search" data-search-options="competition" type="search" placeholder="Buscar competición"><div class="multi-options" id="competition-options" role="group" aria-label="Competencias"></div><select id="competition" multiple hidden aria-hidden="true"></select><small>Marca una o varias competiciones.</small></label>
+          <label class="multi-label">Rivales<div class="multi-actions"><button type="button" class="text-button" data-select-all="opponent">Marcar todos</button><button type="button" class="text-button" data-clear="opponent">Quitar todos</button></div><input class="multi-search" data-search-options="opponent" type="search" placeholder="Buscar rival"><div class="multi-options" id="opponent-options" role="group" aria-label="Rivales"></div><select id="opponent" multiple hidden aria-hidden="true"></select><small>Marca uno o varios rivales.</small></label>
+          <label>Tipo de enfrentamiento<select id="scope"><option value="">Todos</option><option value="nacional">Nacional</option><option value="internacional">Internacional</option></select></label>
+          <label>Localía<select id="venue"><option value="">Todas</option><option value="local">La U local</option><option value="visita">La U visitante</option><option value="neutral">Sede neutral</option></select><small>La base aún no marca partidos como sede neutral.</small></label>
+          <label>Resultado<select id="result"><option value="">Todos</option><option value="victoria">Victoria</option><option value="empate">Empate</option><option value="derrota">Derrota</option></select></label>
+          <label>Orden<select id="sort"><option value="desc">Más recientes</option><option value="asc">Más antiguos</option></select></label>
+          <label>Cantidad<select id="limit"><option>5</option><option>10</option><option>25</option><option>50</option><option>100</option><option value="all" selected>Todos</option></select></label>
+        </div>
+      </div>
+      <div class="filter-section advanced-fields" id="advanced-fields" hidden>
+        <h3>Fecha y resultado</h3><div class="form-grid">
+          <label>Desde fecha<input type="date" id="from"></label><label>Hasta fecha<input type="date" id="to"></label>
+          <label>Mes<select id="month"><option value="">Cualquier mes</option></select></label><label>Día de semana<select id="weekday"><option value="">Cualquier día</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select></label>
+          <label>Marcador exacto<input id="score" placeholder="Ej.: 2-1" inputmode="numeric"></label><label>Goles anotados por la U · mínimo<input type="number" min="0" id="goals-for"></label><label>Goles recibidos · mínimo<input type="number" min="0" id="goals-against"></label>
+        </div>
+        <h3>Estadio y goleadores</h3><div class="form-grid">
+          <label>Estadio en competiciones nacionales<select id="stadium"><option value="">Todos los estadios nacionales</option></select></label><label>Goleador contiene<input id="scorer" placeholder="Nombre del goleador"></label>
+          <label>Instancia mata-mata<select id="phase"><option value="">Todas las instancias</option></select></label><label>Penales / autogoles<select id="goal-kind"><option value="">Todos</option><option value="penal">Gol de penal</option><option value="autogol">Autogol</option></select></label>
+          <label>Minuto del gol de la U<input id="minute-exact" type="number" min="1" placeholder="Minuto exacto"></label><label>Desde minuto<input id="minute-from" type="number" min="1" placeholder="Desde"></label><label>Hasta minuto<input id="minute-to" type="number" min="1" placeholder="Hasta"></label>
+        </div>
+        <h3>Entrenador y árbitro</h3><div class="form-grid"><label>Entrenador contiene<input id="coach" placeholder="Nombre del DT"></label><label>Árbitro contiene<input id="referee" placeholder="Nombre del árbitro"></label><label>Expulsiones contiene<input id="red-cards" placeholder="Jugador expulsado"></label></div>
+        <h3>Coincidencia de jugadores en alineación</h3><div class="form-grid"><label>Jugador 1<input id="player-a" list="players-list" placeholder="Ej.: Vargas"></label><label>Jugador 2<input id="player-b" list="players-list" placeholder="Ej.: Aránguiz"></label><datalist id="players-list"></datalist><div class="player-pair-count" id="player-pair-count" aria-live="polite"></div></div>
+      </div>
+      <div class="form-grid combined-fields" id="combined-fields" hidden>
+        <label>Descubrir<select id="explore"><option value="">Elige una exploración</option><option value="date">Efeméride: día y mes</option><option value="weekday">Partidos por día de semana</option><option value="score">Marcadores repetidos</option><option value="biggest-win">Mayores victorias registradas</option><option value="most-goals">Partidos con más goles</option><option value="clean">Partidos sin recibir goles</option><option value="scorers">Partidos con goleador elegido</option></select></label>
+        <label>Día<input type="number" min="1" max="31" id="day" placeholder="17"></label><label>Mes<select id="event-month"><option value="">Mes</option></select></label>
+        <label>Año<select id="event-season"><option value="">Todos</option></select></label>
+        <label>Goleador<input id="event-scorer" placeholder="Nombre del jugador"></label>
+        <label>Marcador<input id="event-score" placeholder="Ej.: 2-1"></label>
+      </div>
+      <p class="helper" id="mode-help">Combina temporada, torneo, rival y resultado para encontrar encuentros.</p>
+      <div class="actions"><button class="button primary" id="apply">Buscar partidos</button></div>
+    </section>
+
+    <section class="panel rival-panel" id="rival-panel" hidden><div class="panel-heading"><div><p class="eyebrow">CARA A CARA</p><h2>Historial por rival</h2></div></div><div class="form-grid"><label>Primer rival<select id="rival-a"><option value="">Selecciona un rival</option></select></label><label>Comparar con<select id="rival-b"><option value="">No comparar</option></select></label></div><div class="rival-summary" id="rival-summary"></div></section>
+    <section class="panel results-panel"><div class="results-head"><h2>Partidos encontrados</h2><span id="count" aria-live="polite"></span></div><div id="results" class="results"></div><button class="button more" id="more" hidden>Mostrar más</button></section>
+    <footer>U-QUIZ · La historia azul, partido a partido</footer>
+  </main>
+  <dialog id="detail"><button class="dialog-close" aria-label="Cerrar">×</button><div id="detail-content"></div></dialog>
+  <script src="./Datos/PARTIDOS.JS"></script><script src="./Datos/ESTADIOS_CONFIRMADOS.JS"></script><script src="./partidos.js"></script>
+</body></html>

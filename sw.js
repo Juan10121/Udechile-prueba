@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v36-alias-san-luis';
+const CACHE_NAME = 'u-quiz-app-v42-instancias-unificadas';
 
 const APP_FILES = [
   "./configuracion.html",
@@ -6,6 +6,9 @@ const APP_FILES = [
   "./fondo-partido-chuncho.png",
   "./index.html",
   "./modos.html",
+  "./partidos.html",
+  "./partidos.css",
+  "./partidos.js",
   "./juego.html",
   "./racha.html",
   "./anuario.html",
