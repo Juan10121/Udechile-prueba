@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v43-busqueda-avanzada';
+const CACHE_NAME = 'u-quiz-app-v44-partidos-sin-mezcla';
 
 const APP_FILES = [
   "./configuracion.html",
@@ -146,7 +146,15 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(event.request).then(response => { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); return response; }).catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html'))));
     return;
   }
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => { if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone())); return response; })));
+  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    if (response.ok) {
+      // Clone before handing the response back to the page. The cache write is
+      // asynchronous and must not clone a body that the page already consumed.
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+    }
+    return response;
+  })));
 });
 
 
