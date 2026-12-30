@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v42-instancias-unificadas';
+const CACHE_NAME = 'u-quiz-app-v43-busqueda-avanzada';
 
 const APP_FILES = [
   "./configuracion.html",
