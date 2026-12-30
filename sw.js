@@ -1,9 +1,7 @@
-const CACHE_NAME = 'u-quiz-app-v44-partidos-sin-mezcla';
+const CACHE_NAME = 'u-quiz-app-v48-carga-liviana';
 
 const APP_FILES = [
   "./configuracion.html",
-  "./hinchada-celu.png",
-  "./fondo-partido-chuncho.png",
   "./index.html",
   "./modos.html",
   "./partidos.html",
@@ -16,19 +14,15 @@ const APP_FILES = [
   "./manifest.webmanifest",
 
   "./assets/escudo-bulla.png",
-  "./assets/hinchada-u.png",
   "./assets/marca-udechile.png",
   "./assets/fondo-hinchada-modos.webp",
-  "./assets/fondo-camisetas.webp",
-  "./Estadio en fiesta de humo rojo y azul.png",
 
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
-
-  "./codigo/estilos/estilos.css",
   "./Datos/PARTIDOS.JS",
   "./Datos/ESTADIOS_CONFIRMADOS.JS",
+  "./Datos/GOLEADORES_ALIASES.JS",
 
   "./escudos-clubes/curico-unido.png",
   "./escudos-clubes/deportes-antofagasta.png",
@@ -79,62 +73,6 @@ const APP_FILES = [
   "./escudos-clubes/melipilla.png",
   "./escudos-clubes/municipal-puente-alto.png",
   "./escudos-clubes/san-antonio-unido.png",
-  "./Camisetas/00 l.png",
-  "./Camisetas/00 v.png",
-  "./Camisetas/02 l.png",
-  "./Camisetas/02 v.png",
-  "./Camisetas/03 l.png",
-  "./Camisetas/03 v.png",
-  "./Camisetas/04 l.png",
-  "./Camisetas/04 v.png",
-  "./Camisetas/05 l.png",
-  "./Camisetas/05 v.png",
-  "./Camisetas/06 l.png",
-  "./Camisetas/06 v.png",
-  "./Camisetas/07 l.png",
-  "./Camisetas/07 v.png",
-  "./Camisetas/08 l.png",
-  "./Camisetas/08 v.png",
-  "./Camisetas/09 l.png",
-  "./Camisetas/09 v.png",
-  "./Camisetas/10 l.png",
-  "./Camisetas/10 v.png",
-  "./Camisetas/11 l.png",
-  "./Camisetas/11 v.png",
-  "./Camisetas/12 l.png",
-  "./Camisetas/12 v.png",
-  "./Camisetas/13 l.png",
-  "./Camisetas/13 v.png",
-  "./Camisetas/14 l.png",
-  "./Camisetas/14 v.png",
-  "./Camisetas/15 l.png",
-  "./Camisetas/15 v.png",
-  "./Camisetas/16 l.png",
-  "./Camisetas/16 v.png",
-  "./Camisetas/17 l.png",
-  "./Camisetas/17 v.png",
-  "./Camisetas/18 l.png",
-  "./Camisetas/18 v.png",
-  "./Camisetas/19 l.png",
-  "./Camisetas/19 v.png",
-  "./Camisetas/20 l.png",
-  "./Camisetas/20 v.png",
-  "./Camisetas/21 l.png",
-  "./Camisetas/21 v.png",
-  "./Camisetas/22 l.png",
-  "./Camisetas/22 t.png",
-  "./Camisetas/22 v.png",
-  "./Camisetas/23 l.png",
-  "./Camisetas/23 v.png",
-  "./Camisetas/24 l.png",
-  "./Camisetas/24 t.png",
-  "./Camisetas/24 v.png",
-  "./Camisetas/25 l.png",
-  "./Camisetas/25 t.png",
-  "./Camisetas/25 v.png",
-  "./Camisetas/26 l.png",
-  "./Camisetas/26 t.png",
-  "./Camisetas/26 v.png",
 './repasar.html', './rendimiento.html'
 ];
 
@@ -156,6 +94,8 @@ self.addEventListener('fetch', event => {
     return response;
   })));
 });
+
+
 
 
 

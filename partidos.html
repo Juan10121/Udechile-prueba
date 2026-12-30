@@ -10,7 +10,7 @@
     <header class="top"><a class="back" href="modos.html"><span aria-hidden="true">←</span> VOLVER A MODOS</a><img class="crest" src="assets/chuncho-solo.png" alt="Universidad de Chile"></header>
     <section class="hero"><p class="eyebrow">ARCHIVO HISTÓRICO · U-QUIZ</p><h1>PARTI<span>DOS</span></h1><p>Busca, compara y explora el historial azul con los partidos que están registrados.</p><div class="coverage" id="coverage"></div></section>
     <section class="stats" id="stats" aria-label="Estadísticas del archivo"></section>
-    <nav class="tabs" aria-label="Modalidades de búsqueda"><button class="tab active" data-view="advanced">Búsqueda avanzada</button><button class="tab" data-view="players">Jugadores</button><button class="tab" data-view="combined">Búsqueda combinada</button><button class="tab" data-view="rivals">Historial por rival</button><button class="tab" data-view="timeline">Cronología</button></nav>
+    <nav class="tabs" aria-label="Modalidades de búsqueda"><button class="tab active" data-view="advanced">Búsqueda avanzada</button><button class="tab" data-view="scorers">Goleadores</button><button class="tab" data-view="players">Jugadores</button><button class="tab" data-view="combined">Búsqueda combinada</button><button class="tab" data-view="rivals">Historial por rival</button><button class="tab" data-view="timeline">Cronología</button></nav>
 
     <div class="explorer-layout">
     <section class="panel search-panel" id="search-panel">
@@ -29,12 +29,24 @@
         </div>
       </div>
       <div class="filter-section advanced-fields" id="advanced-fields" hidden>
-        <h3>Goles y estadio</h3><div class="form-grid">
-          <label>Estadio en competiciones nacionales<select id="stadium"><option value="">Todos los estadios nacionales</option></select></label><label>Goleador contiene<input id="scorer" placeholder="Nombre del goleador"></label>
-          <label>Instancia mata-mata<select id="phase"><option value="">Todas las instancias</option></select></label><label>Penales / autogoles<select id="goal-kind"><option value="">Todos</option><option value="penal">Gol de penal</option><option value="autogol">Autogol</option></select></label>
-          <label>Minuto exacto<input id="minute-exact" type="number" min="1" placeholder="Ej.: 67"></label><label>Rango · desde<input id="minute-from" type="number" min="1" placeholder="Ej.: 30"></label><label>Rango · hasta<input id="minute-to" type="number" min="1" placeholder="Ej.: 60"></label>
+        <h3>Estadio e instancia</h3><div class="form-grid">
+          <label>Estadio en competiciones nacionales<select id="stadium"><option value="">Todos los estadios nacionales</option></select></label><label>Instancia mata-mata<select id="phase"><option value="">Todas las instancias</option></select></label>
         </div>
         <h3>Entrenadores y expulsiones</h3><div class="form-grid"><label>Entrenador contiene<input id="coach" placeholder="Nombre del DT"></label><label>Expulsiones contiene<input id="red-cards" placeholder="Jugador expulsado"></label></div>
+      </div>
+      <div class="filter-section scorer-fields" id="scorer-fields" hidden>
+        <h3>Goleadores de Universidad de Chile</h3><p class="helper">Puedes elegir varios. El partido debe incluir a cada goleador seleccionado. Los nombres equivalentes se cuentan juntos. La lista muestra primero a quienes tienen 40 goles o más; busca un nombre para encontrar también a los demás.</p>
+        <label class="scorer-search-label">Buscar jugador<input id="scorer-search" type="search" placeholder="Ej.: Walter Montillo"></label>
+        <div class="scorer-tools"><button type="button" class="text-button" id="scorer-select-all">Marcar visibles</button><button type="button" class="text-button" id="scorer-clear">Quitar selección</button><span id="scorer-selected-count">Sin goleadores seleccionados</span></div>
+        <div class="scorer-options" id="scorer-options" role="group" aria-label="Goleadores de Universidad de Chile"></div>
+        <div class="form-grid scorer-controls">
+          <label>Goles por cada jugador<select id="scorer-count"><option value="">Cualquier cantidad</option><option value="1">Exactamente 1</option><option value="2">Exactamente 2</option><option value="3">Exactamente 3</option><option value="4">4 o más</option></select></label>
+          <label>Tipo de gol<select id="goal-kind"><option value="">Cualquier gol</option><option value="penal">De penal</option><option value="autogol">Autogol a favor de la U</option><option value="winner">Gol que dejó a la U arriba y ganó</option><option value="equalizer">Gol del empate de la U</option></select></label>
+          <label>Minuto<select id="minute-mode"><option value="">Cualquier minuto</option><option value="exact">Minuto exacto</option><option value="range">Rango de minutos</option><option value="first">Primer tiempo</option><option value="second">Segundo tiempo (incluye alargue)</option><option value="late">Desde el 80′</option></select></label>
+          <label id="minute-exact-wrap">Minuto exacto<input id="minute-exact" type="number" min="1" max="130" placeholder="Ej.: 67"></label>
+          <label id="minute-from-wrap">Desde<input id="minute-from" type="number" min="1" max="130" placeholder="Ej.: 30"></label><label id="minute-to-wrap">Hasta<input id="minute-to" type="number" min="1" max="130" placeholder="Ej.: 60"></label>
+          <label>Situación del partido<select id="goal-situation"><option value="">Cualquier situación</option><option value="u-open">La U abrió el marcador</option><option value="u-lead-1">La U tomó ventaja de exactamente 1 gol</option><option value="u-lead-2">La U tomó ventaja de exactamente 2 goles</option><option value="u-lead-3">La U tomó ventaja de 3 o más goles</option><option value="equalized">El rival empató una ventaja de la U</option><option value="retook">La U recuperó la ventaja después del empate</option><option value="won-no-equal">La U ganó sin que el rival le empatara</option><option value="comeback">La U remontó y ganó</option></select><small>Las situaciones se muestran solo cuando el detalle del partido permite ordenar los goles.</small></label>
+        </div>
       </div>
       <div class="filter-section player-fields" id="player-fields" hidden>
         <h3>Coincidencia de jugadores</h3><p class="helper">Encuentra partidos donde coincidieron dos jugadores de Universidad de Chile en la alineación registrada.</p>
@@ -57,5 +69,5 @@
     <footer>U-QUIZ · La historia azul, partido a partido</footer>
   </main>
   <dialog id="detail"><button class="dialog-close" aria-label="Cerrar">×</button><div id="detail-content"></div></dialog>
-  <script src="./Datos/PARTIDOS.JS"></script><script src="./Datos/ESTADIOS_CONFIRMADOS.JS"></script><script src="./partidos.js"></script>
+  <script src="./Datos/PARTIDOS.JS"></script><script src="./Datos/ESTADIOS_CONFIRMADOS.JS"></script><script src="./Datos/GOLEADORES_ALIASES.JS"></script><script src="./partidos.js"></script>
 </body></html>
