@@ -4,6 +4,12 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07152f"><title>Partidos históricos | U-QUIZ</title>
   <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png"><link rel="stylesheet" href="./partidos.css">
+
+  <style>
+
+  .player-search-wrap{position:relative;max-width:680px}.player-search-wrap input{min-height:54px;font-size:1.05rem;padding-left:46px}.player-search-wrap:before{content:'⌕';position:absolute;z-index:2;left:16px;top:9px;font-size:27px;color:#9bb7df}.player-suggestions{position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;max-height:340px;overflow:auto;background:#0b1d3c;border:1px solid #31517d;border-radius:14px;box-shadow:0 18px 42px #0009}.player-suggestion{display:flex;justify-content:space-between;gap:12px;width:100%;padding:13px 16px;text-align:left;color:#eef5ff;background:transparent;border:0;border-bottom:1px solid #ffffff10;cursor:pointer}.player-suggestion small{color:#9eb4d2;white-space:nowrap}.player-suggestion:hover,.player-suggestion:focus{background:#173b70}.player-filter-grid{margin-top:18px}.player-profile{margin-top:20px}.player-profile-head{padding:22px;border:1px solid #31517d;border-radius:18px;background:linear-gradient(115deg,#0c2852,#14284b 65%,#35142c)}.profile-head-line{display:flex;align-items:center;justify-content:space-between;gap:16px}.player-profile-head h3{margin:0 0 6px;font-size:clamp(1.45rem,3vw,2.15rem)}.profile-player-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#0c63c7,#d21e43);font-size:2rem;font-weight:950}.player-profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:17px}.player-profile-stat{padding:13px;border:1px solid #ffffff18;border-radius:12px;background:#07152f99;min-width:0}.player-profile-stat small{display:block;color:#b7c7df;font-size:.66rem;letter-spacing:.07em;line-height:1.35}.player-profile-stat strong{display:block;margin-top:6px;font-size:clamp(1.35rem,3vw,1.8rem);font-variant-numeric:tabular-nums}.player-profile-stat em{display:block;margin-top:3px;color:#9bb2d1;font-size:.68rem;font-style:normal}.player-profile-meta{color:#c2d1e7;font-size:.85rem;margin:4px 0}.player-data-note{margin:12px 2px 18px;padding:11px 13px;border-left:3px solid #d52b4a;border-radius:8px;background:#ffffff08;color:#aebfd8;font-size:.78rem;line-height:1.5}.player-fold{margin:10px 0;border:1px solid #29456c;border-radius:13px;background:#0a1b36;overflow:hidden}.player-fold summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;cursor:pointer;list-style:none}.player-fold summary::-webkit-details-marker{display:none}.player-fold summary span:first-child{display:grid;gap:3px}.player-fold summary strong{font-size:.94rem;color:#eef5ff}.player-fold summary small{font-size:.72rem;color:#8fa8ca}.fold-chevron{color:#8fa8ca;font-size:1.25rem;transition:transform .2s}.player-fold[open] .fold-chevron{transform:rotate(180deg)}.player-fold-body{padding:0 15px 15px;border-top:1px solid #ffffff0d}.player-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:13px}.player-facts div{padding:10px;border-radius:9px;background:#ffffff08}.player-facts small{display:block;color:#91a9ca;font-size:.68rem}.player-facts strong{display:block;margin-top:4px;font-size:.82rem;line-height:1.4}.player-table-wrap{overflow-x:auto;margin-top:12px}.player-table{width:100%;border-collapse:collapse;font-size:.8rem}.player-table th,.player-table td{padding:9px 8px;border-bottom:1px solid #ffffff12;text-align:left}.player-table th:last-child,.player-table td:last-child{text-align:right;color:#b9cdec}.player-history{margin-top:22px}.player-history-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:5px}.player-history-head h3{margin:0;font-size:1.2rem}.player-history-head>strong{font-size:1.2rem;color:#9ec5ff}.player-match{margin:10px 0;padding:13px 14px;border:1px solid #29466e;border-radius:12px;background:linear-gradient(110deg,#0b1e3b,#0b1931)}.player-match-top,.player-match-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#91a9ca;font-size:.7rem}.player-proof{padding:3px 7px;border-radius:20px;font-size:.64rem}.proof-lineup{background:#103d36;color:#8fe1c4}.proof-goal{background:#3a2b12;color:#f1cb7c}.player-match-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:12px 0;color:#eef5ff;font-size:.88rem}.player-match-score span:last-child{text-align:right}.player-match-score b{font-size:1.1rem;white-space:nowrap}.player-match-bottom strong{color:#e6efff}.player-match-stadium{display:block;margin-top:7px;color:#7189aa}.player-pair-tools{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff20}.player-pair-tools input{min-height:42px}@media(max-width:640px){.player-filter-grid{grid-template-columns:1fr}.player-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.player-profile-head{padding:16px}.player-facts{grid-template-columns:1fr}.player-match-score{font-size:.76rem;gap:6px}.player-match-score b{font-size:.95rem}}
+
+  </style>
 </head>
 <body>
   <main class="shell">
@@ -49,8 +55,25 @@
         </div>
       </div>
       <div class="filter-section player-fields" id="player-fields" hidden>
-        <h3>Coincidencia de jugadores</h3><p class="helper">Encuentra partidos donde coincidieron dos jugadores de Universidad de Chile en la alineación registrada.</p>
-        <div class="form-grid"><label>Jugador 1<input id="player-a" list="players-list" placeholder="Ej.: Vargas"></label><label>Jugador 2<input id="player-b" list="players-list" placeholder="Ej.: Aránguiz"></label><datalist id="players-list"></datalist><div class="player-pair-count" id="player-pair-count" aria-live="polite"></div></div>
+        <h3>Enciclopedia azul · 2000–2026</h3>
+        <p class="helper">Busca un futbolista registrado como goleador de Universidad de Chile. No se muestra un listado inicial: escribe al menos dos letras.</p>
+        <div class="player-search-wrap">
+          <label class="scorer-search-label">Buscar jugador<input id="player-search" type="search" autocomplete="off" placeholder="Ej.: Marcelo Salas" aria-controls="player-suggestions"></label>
+          <div id="player-suggestions" class="player-suggestions" role="listbox" hidden></div>
+        </div>
+        <div class="form-grid player-filter-grid">
+          <label class="profile-selected-name">Jugador seleccionado<input id="player-name" readonly placeholder="Selecciona un jugador"></label>
+          <label>Temporada<select id="profile-season"><option value="">Todas las temporadas</option></select></label>
+          <label>Competición<select id="profile-competition"><option value="">Todas las competiciones</option></select></label>
+          <label>Rival<select id="profile-rival"><option value="">Todos los rivales</option></select></label>
+          <label>Tipo de gol<select id="profile-goal-type"><option value="">Todos los goles</option><option value="penal">Penal</option><option value="sin-penal">Sin penal</option></select></label>
+        </div>
+        <div id="player-profile" class="player-profile" aria-live="polite"><div class="empty">Busca un jugador para consultar sus estadísticas y partidos.</div></div>
+        <div class="player-pair-tools">
+          <h3>Coincidencia de jugadores</h3><p class="helper">También puedes cruzar dos jugadores con la alineación registrada.</p>
+          <div class="form-grid"><label>Jugador 1<input id="player-a" list="players-list" placeholder="Ej.: Vargas"></label><label>Jugador 2<input id="player-b" list="players-list" placeholder="Ej.: Aránguiz"></label><datalist id="players-list"></datalist></div>
+          <div class="player-pair-count" id="player-pair-count" aria-live="polite"></div>
+        </div>
       </div>
       <div class="form-grid combined-fields" id="combined-fields" hidden>
         <label>Descubrir<select id="explore"><option value="">Elige una exploración</option><option value="date">Efeméride: día y mes</option><option value="weekday">Partidos por día de semana</option><option value="score">Marcadores repetidos</option><option value="biggest-win">Mayores victorias registradas</option><option value="most-goals">Partidos con más goles</option><option value="clean">Partidos sin recibir goles</option><option value="scorers">Partidos con goleador elegido</option></select></label>
@@ -69,5 +92,5 @@
     <footer>U-QUIZ · La historia azul, partido a partido</footer>
   </main>
   <dialog id="detail"><button class="dialog-close" aria-label="Cerrar">×</button><div id="detail-content"></div></dialog>
-  <script src="./Datos/PARTIDOS.JS"></script><script src="./Datos/ESTADIOS_CONFIRMADOS.JS"></script><script src="./Datos/GOLEADORES_ALIASES.JS"></script><script src="./partidos.js"></script>
+  <script src="./Datos/PARTIDOS.JS"></script><script src="./Datos/ESTADIOS_CONFIRMADOS.JS"></script><script src="./Datos/GOLEADORES_ALIASES.JS"></script><script src="./partidos.js?v=20261231-ficha-ampliada"></script>
 </body></html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'u-quiz-app-v48-carga-liviana';
+const CACHE_NAME = 'u-quiz-app-v48-carga-liviana-ficha-jugadores';
 
 const APP_FILES = [
   "./configuracion.html",
